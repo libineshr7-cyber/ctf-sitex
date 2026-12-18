@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container text-center">
+      <h1 class="glitch-text" data-text="EMAIL VERIFICATION">
+        {% trans %}EMAIL VERIFICATION{% endtrans %}
+      </h1>
+      <p class="lead text-muted mt-2">
+        {% trans %}Enter the 6-digit verification code sent to your email address{% endtrans %}
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-10 col-lg-8 col-xl-6 offset-md-1 offset-lg-2 offset-xl-3">
+        {% include "components/errors.html" %}
+
+        <div class="card p-4 shadow-lg border-0" style="background: rgba(10, 15, 29, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(0, 255, 102, 0.25) !important; border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 255, 102, 0.08) !important;">
+          <div class="text-center mb-4">
+            <div style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(0, 255, 102, 0.1); border: 1px solid var(--doom-green, #00ff66); color: var(--doom-green, #00ff66); font-size: 26px; margin-bottom: 16px;">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="text-white fw-bold mb-2">{% trans %}Account Confirmation{% endtrans %}</h4>
+            <p class="text-muted small mb-0">
+              {% trans %}We've dispatched a one-time verification code to your registered email address.{% endtrans %}
+            </p>
+          </div>
+
+          <!-- OTP Input Form -->
+          <form method="POST" action="{{ url_for('auth.confirm') }}" class="mb-4">
+            <input type="hidden" name="nonce" value="{{ Session.nonce }}">
+            <div class="mb-3 text-center">
+              <label for="otp" class="form-label text-light small fw-bold text-uppercase" style="letter-spacing: 1px;">
+                {% trans %}Enter 6-Digit OTP{% endtrans %}
+              </label>
+              <input 
+                type="text" 
+                name="otp" 
+                id="otp" 
+                class="form-control text-center text-success fw-bold" 
+                placeholder="• • • • • •" 
+                maxlength="6" 
+                pattern="[0-9]{6}" 
+                inputmode="numeric" 
+                autocomplete="one-time-code" 
+                required 
+                style="font-family: 'Share Tech Mono', Consolas, monospace; font-size: 30px; letter-spacing: 10px; background: rgba(0, 0, 0, 0.6); border: 2px dashed #00ff66; border-radius: 8px; color: #00ff66 !important;"
+              >
+              <small class="text-muted d-block mt-2">
+                {% trans %}The code will expire in 10 minutes.{% endtrans %}
+              </small>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" style="letter-spacing: 1.5px; text-transform: uppercase;">
+              [ {% trans %}VERIFY OTP CODE{% endtrans %} ]
+            </button>
+          </form>
+
+          <hr style="border-color: rgba(255, 255, 255, 0.1);">
+
+          <!-- Resend or Change Email Form -->
+          <div class="row g-2 pt-2">
+            <div class="col-sm-6">
+              {% with form = Forms.auth.ConfirmForm() %}
+                <form method="POST" action="{{ url_for('auth.confirm') }}">
+                  {{ form.submit(class="btn btn-outline-success w-100 py-2 small fw-bold", value="Resend Email Code") }}
+                  {{ form.nonce() }}
+                </form>
+              {% endwith %}
+            </div>
+            <div class="col-sm-6">
+              <a href="{{ url_for('views.settings') }}" class="btn btn-outline-secondary w-100 py-2 small fw-bold">
+                {% trans %}Change Email{% endtrans %}
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
