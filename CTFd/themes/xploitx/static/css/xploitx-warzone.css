@@ -1,0 +1,847 @@
+/* ==========================================================================
+   XPLOITX 2.0 WARZONE — REFINED TACTICAL UI/UX & MICRO-HAPTICS
+   Clean, Neat, High-Contrast AAA Dark Interface
+   ========================================================================== */
+
+:root {
+    --wz-obsidian: #07090d;
+    --wz-surface: rgba(14, 17, 24, 0.82);
+    --wz-surface-elevated: rgba(19, 23, 32, 0.9);
+    --wz-surface-hover: rgba(24, 29, 40, 0.95);
+
+    --wz-fire: #ff6b2b;
+    --wz-fire-bright: #ff8c42;
+    --wz-muzzle: #fbbf24;
+    --wz-crimson: #ef4444;
+    --wz-radar: #22c55e;
+
+    --wz-fire-glow: rgba(255, 107, 43, 0.25);
+    --wz-muzzle-glow: rgba(251, 191, 36, 0.25);
+    --wz-radar-glow: rgba(34, 197, 94, 0.25);
+
+    --wz-border: rgba(255, 255, 255, 0.08);
+    --wz-border-accent: rgba(255, 107, 43, 0.35);
+    --wz-border-hot: rgba(251, 191, 36, 0.6);
+
+    --wz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --wz-radius: 8px;
+    --wz-radius-sm: 6px;
+    --wz-bg-image: url("/themes/xploitx/static/img/warzone-3d-bg.jpg");
+}
+
+/* Per-Page Distinct Warzone Backgrounds */
+body[data-wz-page^="challenges"] {
+    --wz-bg-image: url("/themes/xploitx/static/img/warzone-bg-challenges.jpg");
+}
+
+body[data-wz-page^="scoreboard"] {
+    --wz-bg-image: url("/themes/xploitx/static/img/warzone-bg-scoreboard.jpg");
+}
+
+body[data-wz-page^="teams"],
+body[data-wz-page^="users"],
+body[data-wz-page="views.settings"] {
+    --wz-bg-image: url("/themes/xploitx/static/img/warzone-bg-squads.jpg");
+}
+
+body[data-wz-page^="auth"] {
+    --wz-bg-image: url("/themes/xploitx/static/img/warzone-bg-auth.jpg");
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   Backdrop & Subtle Atmospheric Layers
+   -------------------------------------------------------------------------- */
+body {
+    background-color: var(--wz-obsidian) !important;
+    background-image:
+        linear-gradient(180deg, rgba(7, 9, 13, 0.7) 0%, rgba(10, 12, 18, 0.82) 55%, rgba(7, 9, 13, 0.94) 100%),
+        var(--wz-bg-image) !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    color: #e2e8f0 !important;
+}
+
+.warzone-live-backdrop {
+    position: fixed;
+    inset: -2%;
+    width: 104vw;
+    height: 104vh;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 107, 43, 0.1) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(7, 9, 13, 0.64) 0%, rgba(10, 12, 18, 0.78) 55%, rgba(7, 9, 13, 0.94) 100%),
+        var(--wz-bg-image);
+    background-size: cover;
+    background-position: center center;
+    animation: wz-backdrop-drift 36s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes wz-backdrop-drift {
+    0% { transform: scale(1.01) translate3d(0, 0, 0); }
+    100% { transform: scale(1.04) translate3d(-0.6%, -0.5%, 0); }
+}
+
+#warzone-3d-canvas,
+#warzone-fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.warzone-tactical-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.75) 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.75) 10%, transparent 80%);
+}
+
+.warzone-scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    opacity: 0.08;
+}
+
+.warzone-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.82);
+}
+
+main {
+    position: relative;
+    z-index: 5;
+    animation: wz-page-enter 0.35s var(--wz-ease) both;
+}
+
+.navbar,
+.footer,
+.modal {
+    position: relative;
+    z-index: 5;
+}
+
+@keyframes wz-page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+::selection {
+    background: var(--wz-fire) !important;
+    color: #07090d !important;
+}
+
+/* Accessible Smooth Focus Rings */
+:focus-visible {
+    outline: 2px solid var(--wz-muzzle) !important;
+    outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Clean Frosted-Glass Navbar
+   -------------------------------------------------------------------------- */
+.navbar,
+.xploitx-main-navbar {
+    background: rgba(10, 12, 18, 0.88) !important;
+    backdrop-filter: blur(18px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    border-bottom: 1px solid var(--wz-border) !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45) !important;
+    padding: 10px 0 !important;
+}
+
+.xploitx-nav-title {
+    background: linear-gradient(135deg, #ffffff 35%, var(--wz-muzzle) 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    letter-spacing: 2px !important;
+}
+
+.warzone-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--wz-muzzle);
+    background: rgba(255, 107, 43, 0.12);
+    border: 1px solid rgba(255, 107, 43, 0.35);
+}
+
+.warzone-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--wz-fire);
+    box-shadow: 0 0 6px var(--wz-fire);
+    animation: wz-pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes wz-pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.navbar-nav .nav-link {
+    border-radius: var(--wz-radius-sm) !important;
+    clip-path: none !important;
+    transition: color 0.2s var(--wz-ease), background-color 0.2s var(--wz-ease), transform 0.15s var(--wz-ease) !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus,
+.navbar-nav .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 107, 43, 0.14) !important;
+    text-shadow: none !important;
+}
+
+.navbar-nav .nav-link:active {
+    transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Clean Sector Jumbotron
+   -------------------------------------------------------------------------- */
+.jumbotron {
+    background: linear-gradient(180deg, rgba(14, 17, 24, 0.85) 0%, rgba(10, 12, 18, 0.92) 100%) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--wz-border) !important;
+    padding: 2.75rem 1rem !important;
+    margin-bottom: 2.25rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+.jumbotron::before {
+    display: none;
+}
+
+.jumbotron::after {
+    background: linear-gradient(90deg, transparent 0%, var(--wz-fire) 50%, transparent 100%) !important;
+    height: 1px !important;
+    box-shadow: none !important;
+    opacity: 0.65;
+}
+
+.jumbotron h1 {
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6) !important;
+    letter-spacing: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Refined Cards & Modals
+   -------------------------------------------------------------------------- */
+.card,
+.modal-content {
+    background: var(--wz-surface) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--wz-border) !important;
+    border-radius: var(--wz-radius) !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+    transition: border-color 0.25s var(--wz-ease), box-shadow 0.25s var(--wz-ease), transform 0.25s var(--wz-ease) !important;
+}
+
+.card:hover {
+    border-color: var(--wz-border-accent) !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55) !important;
+}
+
+.card-header,
+.modal-header {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-bottom: 1px solid var(--wz-border) !important;
+    color: #f8fafc !important;
+    border-top-left-radius: var(--wz-radius) !important;
+    border-top-right-radius: var(--wz-radius) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Silky-Smooth Tactile Buttons & Contained Haptic Ripple
+   -------------------------------------------------------------------------- */
+.btn {
+    border-radius: var(--wz-radius-sm) !important;
+    clip-path: none !important;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.8px !important;
+    transition:
+        transform 0.16s var(--wz-ease),
+        box-shadow 0.22s var(--wz-ease),
+        background 0.22s var(--wz-ease),
+        border-color 0.22s var(--wz-ease) !important;
+    will-change: transform;
+}
+
+.btn::after {
+    display: none;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98) !important;
+    transition-duration: 0.08s !important;
+}
+
+.btn-primary,
+.btn-success {
+    background: linear-gradient(135deg, #ff6b2b 0%, #e04819 100%) !important;
+    border: 1px solid rgba(255, 160, 100, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 16px var(--wz-fire-glow) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-success:hover,
+.btn-success:focus {
+    background: linear-gradient(135deg, #ff7d45 0%, #ea5525 100%) !important;
+    box-shadow: 0 6px 22px rgba(255, 107, 43, 0.4) !important;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid var(--wz-border) !important;
+    color: #f1f5f9 !important;
+}
+
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.btn-outline-success {
+    border: 1px solid var(--wz-border-accent) !important;
+    color: var(--wz-muzzle) !important;
+    background: rgba(255, 107, 43, 0.08) !important;
+}
+
+.btn-outline-success:hover {
+    background: rgba(255, 107, 43, 0.18) !important;
+    border-color: var(--wz-fire) !important;
+    color: #ffffff !important;
+}
+
+/* Contained Haptic Ripple Inside Interactive Elements */
+.wz-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, rgba(255, 140, 66, 0.16) 60%, transparent 100%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: wz-ripple-anim 0.48s var(--wz-ease) forwards;
+    pointer-events: none;
+}
+
+@keyframes wz-ripple-anim {
+    to {
+        transform: translate(-50%, -50%) scale(2.8);
+        opacity: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Neat & Clean Challenge Cards
+   -------------------------------------------------------------------------- */
+.category-header {
+    border-left: 3px solid var(--wz-fire);
+    padding: 4px 0 4px 14px;
+    background: linear-gradient(90deg, rgba(255, 107, 43, 0.08) 0%, transparent 60%);
+    border-radius: 0 4px 4px 0;
+}
+
+.category-header h3 {
+    color: #f8fafc !important;
+    letter-spacing: 1.8px;
+    font-size: 1.15rem;
+    margin-bottom: 0;
+}
+
+.challenge-button {
+    background: var(--wz-surface-elevated) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--wz-border) !important;
+    border-radius: var(--wz-radius) !important;
+    clip-path: none !important;
+    position: relative;
+    overflow: hidden;
+    padding: 1.25rem 1rem !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+    transition:
+        transform 0.2s var(--wz-ease),
+        border-color 0.2s var(--wz-ease),
+        background-color 0.2s var(--wz-ease),
+        box-shadow 0.2s var(--wz-ease) !important;
+}
+
+.challenge-button::before {
+    content: "TARGET";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 1.2px;
+    color: #64748b;
+    transition: color 0.2s var(--wz-ease);
+}
+
+.challenge-button:hover {
+    transform: translateY(-3px);
+    background: var(--wz-surface-hover) !important;
+    border-color: var(--wz-border-accent) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 107, 43, 0.15) !important;
+}
+
+.challenge-button:hover::before {
+    content: "ENGAGE";
+    color: var(--wz-muzzle);
+}
+
+.challenge-button:active {
+    transform: translateY(0) scale(0.985) !important;
+}
+
+.challenge-button .challenge-inner p {
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.8px;
+}
+
+.challenge-button .challenge-inner span {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--wz-muzzle);
+    background: rgba(255, 107, 43, 0.12);
+    border: 1px solid rgba(255, 107, 43, 0.28);
+    border-radius: 4px;
+    padding: 2px 10px;
+}
+
+.challenge-button.challenge-solved {
+    background: rgba(16, 36, 26, 0.88) !important;
+    border-color: rgba(34, 197, 94, 0.45) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 16px var(--wz-radar-glow) !important;
+}
+
+.challenge-button.challenge-solved::before {
+    content: "SOLVED";
+    color: var(--wz-radar);
+}
+
+.challenge-button.challenge-solved .challenge-inner span {
+    color: var(--wz-radar);
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Forms, Tables & Footer
+   -------------------------------------------------------------------------- */
+.form-control,
+.form-select {
+    background: rgba(9, 11, 16, 0.85) !important;
+    border: 1px solid var(--wz-border) !important;
+    color: #f8fafc !important;
+    border-radius: var(--wz-radius-sm) !important;
+    padding: 0.6rem 0.85rem !important;
+    transition: border-color 0.2s var(--wz-ease), box-shadow 0.2s var(--wz-ease) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--wz-fire) !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 43, 0.18) !important;
+}
+
+.table {
+    --bs-table-bg: var(--wz-surface);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius);
+    overflow: hidden;
+}
+
+.table thead th {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--wz-muzzle) !important;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    letter-spacing: 1.2px;
+    border-bottom: 1px solid var(--wz-border) !important;
+    padding: 0.85rem 1rem !important;
+}
+
+.table tbody td,
+.table tbody th {
+    padding: 0.85rem 1rem !important;
+    border-color: var(--wz-border) !important;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s var(--wz-ease);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 107, 43, 0.07) !important;
+}
+
+.xploitx-footer {
+    background: rgba(8, 10, 15, 0.92) !important;
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--wz-border) !important;
+}
+
+.hud-tag {
+    font-family: var(--font-mono);
+    color: var(--wz-muzzle);
+}
+
+/* --------------------------------------------------------------------------
+   Home Briefing, Stat Cards, Sector Cards & ROE
+   -------------------------------------------------------------------------- */
+.xploitx-hero-logo {
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 18px var(--wz-fire-glow)) !important;
+}
+
+.xploitx-hero-title-main {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7) !important;
+}
+
+.xploitx-hero-highlight {
+    color: var(--wz-muzzle) !important;
+}
+
+.wz-mission-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--wz-muzzle);
+    background: rgba(255, 107, 43, 0.12);
+    border: 1px solid rgba(255, 107, 43, 0.35);
+    margin-bottom: 1.25rem;
+}
+
+.wz-hero-lead {
+    max-width: 680px;
+    margin: 1rem auto 1.75rem;
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.wz-briefing-section {
+    padding: 1.5rem 0 3.5rem;
+}
+
+.wz-stat-card {
+    background: var(--wz-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius);
+    padding: 1.35rem 1rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s var(--wz-ease), border-color 0.22s var(--wz-ease), box-shadow 0.22s var(--wz-ease);
+    height: 100%;
+}
+
+.wz-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--wz-border-accent);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+.wz-stat-value {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #f8fafc;
+    line-height: 1.15;
+}
+
+.wz-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-top: 0.45rem;
+}
+
+.wz-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 3px solid var(--wz-fire);
+    padding: 6px 0 6px 14px;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(90deg, rgba(255, 107, 43, 0.08) 0%, transparent 65%);
+}
+
+.wz-section-heading h2 {
+    font-size: 1.15rem;
+    margin: 0;
+    color: #f8fafc;
+    letter-spacing: 1.8px;
+}
+
+.wz-intel-card {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: var(--wz-surface-elevated);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius);
+    padding: 1.4rem;
+    height: 100%;
+    text-decoration: none !important;
+    transition: transform 0.22s var(--wz-ease), border-color 0.22s var(--wz-ease), box-shadow 0.22s var(--wz-ease), background-color 0.22s var(--wz-ease);
+}
+
+.wz-intel-card:hover {
+    transform: translateY(-3px);
+    background: var(--wz-surface-hover);
+    border-color: var(--wz-border-accent);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+
+.wz-intel-card:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.wz-intel-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1.4px;
+    color: var(--wz-fire-bright);
+    text-transform: uppercase;
+}
+
+.wz-intel-title {
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    color: #f8fafc;
+    margin: 0.4rem 0 0.5rem;
+}
+
+.wz-intel-desc {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+.wz-roe-panel {
+    background: var(--wz-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--wz-border);
+    border-left: 3px solid var(--wz-fire);
+    border-radius: var(--wz-radius);
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.wz-roe-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--wz-border);
+}
+
+.wz-roe-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wz-roe-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255, 107, 43, 0.14);
+    border: 1px solid rgba(255, 107, 43, 0.35);
+    color: var(--wz-muzzle);
+    white-space: nowrap;
+}
+
+/* Sector Selector Emblems */
+.wz-sector-emblem {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 10px;
+}
+
+.wz-sector-ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--stone-color, var(--wz-fire));
+    opacity: 0.65;
+    transition: transform 0.35s var(--wz-ease), opacity 0.25s var(--wz-ease);
+}
+
+.wz-sector-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 1.65rem;
+    color: var(--stone-color, var(--wz-muzzle));
+    transition: transform 0.22s var(--wz-ease);
+}
+
+.xploitx-stone-item:hover .wz-sector-ring,
+.xploitx-stone-item.active .wz-sector-ring {
+    transform: rotate(35deg) scale(1.06);
+    opacity: 1;
+}
+
+.xploitx-stone-item:hover .wz-sector-icon,
+.xploitx-stone-item.active .wz-sector-icon {
+    transform: scale(1.1);
+}
+
+/* Operation Phases & Tactical Arsenal */
+.wz-phase-card {
+    background: var(--wz-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--wz-border);
+    border-top: 2px solid var(--wz-fire);
+    border-radius: var(--wz-radius);
+    padding: 1.25rem;
+    height: 100%;
+    transition: transform 0.22s var(--wz-ease), border-color 0.22s var(--wz-ease);
+}
+
+.wz-phase-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--wz-border-accent);
+}
+
+.wz-phase-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1.6px;
+    color: var(--wz-muzzle);
+    text-transform: uppercase;
+}
+
+.wz-arsenal-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.wz-arsenal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--wz-surface-elevated);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    transition: border-color 0.2s var(--wz-ease), transform 0.2s var(--wz-ease);
+}
+
+.wz-arsenal-pill:hover {
+    border-color: var(--wz-border-accent);
+    transform: translateY(-2px);
+}
+
+.wz-challenges-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    margin-bottom: 1.25rem;
+    background: var(--wz-surface);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--wz-border);
+    border-radius: var(--wz-radius);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .warzone-live-backdrop,
+    .warzone-live-dot,
+    main {
+        animation: none !important;
+    }
+    .btn,
+    .card,
+    .challenge-button,
+    .wz-stat-card,
+    .wz-intel-card {
+        transition: none !important;
+    }
+}

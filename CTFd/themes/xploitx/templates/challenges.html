@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme='xploitx', path='css/xploitx-stones.css') }}?v=2.0">
+{% endblock %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container text-center">
+      <h1>
+        <i class="fas fa-crosshairs text-warning me-2"></i>{% trans %}Warzone Challenges{% endtrans %}
+      </h1>
+      <p class="text-muted small text-uppercase mb-0" style="letter-spacing: 2px;">
+        <i class="fas fa-fire text-danger me-1"></i> {% trans %}Combat Sector &bull; Lock &amp; Load Target Track{% endtrans %}
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        {% include "components/errors.html" %}
+      </div>
+    </div>
+
+    <!-- WARZONE COMBAT SECTORS INTERACTIVE SELECTOR -->
+    <div class="xploitx-stones-wrapper">
+      <div class="xploitx-stones-header">
+        <div class="xploitx-stones-title">
+          <i class="fas fa-crosshairs"></i>
+          <span>WARZONE SECTORS &bull; 6 DIVISIONS &bull; 9 TRACKS</span>
+        </div>
+        <div class="xploitx-stones-badge">
+          <i class="fas fa-fire me-1"></i> TACTICAL STRIKE UNITS
+        </div>
+      </div>
+
+      <!-- Real-time HUD Status Line -->
+      <div class="xploitx-stones-hud-bar">
+        <div id="xploitx-stones-hover-label">
+          <span class="text-muted small"><i class="fas fa-crosshairs me-1 text-warning"></i> SELECT A COMBAT SECTOR TO DEPLOY &amp; ENGAGE TARGETS</span>
+        </div>
+        <div class="d-none d-md-flex align-items-center gap-2">
+          <button type="button" class="btn btn-sm btn-outline-success px-2 py-1 small" onclick="XploitxStones.selectStone(null)">
+            <i class="fas fa-border-all me-1"></i> ALL SECTORS
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Warzone Combat Sector Buttons -->
+      <div class="xploitx-stones-deck">
+        <!-- 1. OSINT (Recon Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="osint"
+                style="--stone-color: #ff8c24; --stone-glow: rgba(255, 140, 36, 0.85); --stone-aura: rgba(255, 140, 36, 0.35); --anim-delay: 0s;"
+                onclick="XploitxStones.selectStone('osint')"
+                onmouseenter="XploitxStones.setHover('osint')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-satellite-dish wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">OSINT</span>
+            <span class="xploitx-stone-sub">ALPHA &bull; RECON</span>
+          </div>
+        </button>
+
+        <!-- 2. FORENSICS (Intel Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="forensics"
+                style="--stone-color: #ffd166; --stone-glow: rgba(255, 209, 102, 0.85); --stone-aura: rgba(255, 209, 102, 0.35); --anim-delay: 0.4s;"
+                onclick="XploitxStones.selectStone('forensics')"
+                onmouseenter="XploitxStones.setHover('forensics')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-microscope wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">FORENSICS</span>
+            <span class="xploitx-stone-sub">BRAVO &bull; INTEL</span>
+          </div>
+        </button>
+
+        <!-- 3. STEGANOGRAPHY (Covert Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="stego"
+                style="--stone-color: #e63946; --stone-glow: rgba(230, 57, 70, 0.9); --stone-aura: rgba(230, 57, 70, 0.4); --anim-delay: 0.8s;"
+                onclick="XploitxStones.selectStone('stego')"
+                onmouseenter="XploitxStones.setHover('stego')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-user-secret wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">STEGANOGRAPHY</span>
+            <span class="xploitx-stone-sub">CHARLIE &bull; COVERT</span>
+          </div>
+        </button>
+
+        <!-- 4. CRYPTOGRAPHY (Cipher Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="crypto"
+                style="--stone-color: #ff5a1f; --stone-glow: rgba(255, 90, 31, 0.9); --stone-aura: rgba(255, 90, 31, 0.4); --anim-delay: 1.2s;"
+                onclick="XploitxStones.selectStone('crypto')"
+                onmouseenter="XploitxStones.setHover('crypto')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-key wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">CRYPTOGRAPHY</span>
+            <span class="xploitx-stone-sub">DELTA &bull; CIPHERS</span>
+          </div>
+        </button>
+
+        <!-- 5. REV ENGINEERING (Ordnance Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="reverse"
+                style="--stone-color: #38e54d; --stone-glow: rgba(56, 229, 77, 0.85); --stone-aura: rgba(56, 229, 77, 0.35); --anim-delay: 1.6s;"
+                onclick="XploitxStones.selectStone('reverse')"
+                onmouseenter="XploitxStones.setHover('reverse')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-microchip wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">REV ENGINEERING</span>
+            <span class="xploitx-stone-sub">ECHO &bull; BINARY</span>
+          </div>
+        </button>
+
+        <!-- 6. OTHERS (Spec-Ops Sector) -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="others"
+                style="--stone-color: #ff4d6d; --stone-glow: rgba(255, 77, 109, 0.9); --stone-aura: rgba(255, 77, 109, 0.4); --anim-delay: 2.0s;"
+                onclick="XploitxStones.selectStone('others')"
+                onmouseenter="XploitxStones.setHover('others')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-ring"></div>
+            <i class="fas fa-bomb wz-sector-icon"></i>
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">SPEC-OPS</span>
+            <span class="xploitx-stone-sub">FOXTROT &bull; 4 TRACKS</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Expandable Subtracks Bar (for Others: Web, Pwn, Misc, Hardware) -->
+      <div id="xploitx-stones-subtracks-bar">
+        <!-- Injected dynamically by xploitx-stone-buttons.js -->
+      </div>
+    </div>
+
+    <!-- WARZONE TACTICAL BRIEFING BAR -->
+    <div class="wz-challenges-legend">
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <span><i class="fas fa-flag text-warning me-1"></i> FLAG FORMAT: <code class="text-light">xploitx{...}</code></span>
+        <span><i class="fas fa-bolt text-danger me-1"></i> SCORING: <span class="text-light">DYNAMIC</span></span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="fas fa-crosshairs text-warning me-1"></i> TARGET = ACTIVE</span>
+        <span><i class="fas fa-check-circle text-success me-1"></i> SOLVED = NEUTRALIZED</span>
+      </div>
+    </div>
+
+    <!-- CHALLENGE BOARD -->
+    <div 
+      x-data="ChallengeBoard" 
+      @load-challenges.window="loadChallenges()" 
+      @load-challenge.window="loadChallenge($event.detail)"
+    >
+      <div
+          x-ref="challengeWindow" id="challenge-window" class="modal fade" tabindex="-1" role="dialog" x-data=""
+          x-html="$store.challenge.data.view"
+      ></div>
+
+      <div x-show="!loaded">
+        <div class="min-vh-50 d-flex align-items-center">
+          <div class="text-center w-100">
+            <i class="fas fa-circle-notch fa-spin fa-3x fa-fw spinner text-success"></i>
+            <p class="text-muted small mt-3 text-uppercase" style="letter-spacing: 2px;">Synchronizing Arena Nodes...</p>
+          </div>
+        </div>
+      </div>
+
+      <div x-show="loaded">
+        <template x-for="(category, idx) in getCategories()" :key="idx">
+          <div class="pt-5" :data-category-name="category">
+            <div class="category-header mb-3">
+              <h3 x-text="category"></h3>
+            </div>
+
+            <div class="category-challenges d-flex flex-column">
+              <div class="challenges-row row">
+                <template x-for="(c, idx) in getChallenges(category)" :key="c.id">
+                  <div class="col-sm-6 col-md-4 col-lg-3 my-3">
+                    <button
+                        class="challenge-button btn btn-dark w-100 h-100"
+                        :class="[
+                          c.solved_by_me ? 'challenge-solved' : '',
+                          ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
+                        ];"
+                        :value="c.id" @click="loadChallenge(c.id)"
+                    >
+                      <div class="challenge-inner my-3">
+                        <p x-text="c.name"></p>
+                        <span x-text="c.value"></span>
+                      </div>
+                    </button>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/challenges.js") }}
+  <script src="{{ url_for('views.themes_beta', theme='xploitx', path='js/xploitx-stone-buttons.js') }}?v=2.0"></script>
+{% endblock %}
