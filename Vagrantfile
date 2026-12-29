@@ -18,32 +18,32 @@ SCRIPT
 # Wrap provisioning script with a virutalenv for pip packages
 $provision= <<SCRIPT
 source /usr/share/virtualenvwrapper/virtualenvwrapper_lazy.sh
-mkvirtualenv ctfd
-workon ctfd
+mkvirtualenv xploitx
+workon xploitx
 cd /vagrant
 ./prepare.sh
 pip install -r development.txt
 
 echo "Initialising database"
-commands="CREATE DATABASE ctfd;
-CREATE USER 'ctfduser'@'localhost' IDENTIFIED BY 'ctfd';
-GRANT USAGE ON *.* TO 'ctfduser'@'localhost' IDENTIFIED BY 'ctfd';
-GRANT ALL privileges ON ctfd.* TO 'ctfduser'@'localhost';FLUSH PRIVILEGES;"
+commands="CREATE DATABASE xploitx;
+CREATE USER 'ctfduser'@'localhost' IDENTIFIED BY 'xploitx';
+GRANT USAGE ON *.* TO 'ctfduser'@'localhost' IDENTIFIED BY 'xploitx';
+GRANT ALL privileges ON xploitx.* TO 'ctfduser'@'localhost';FLUSH PRIVILEGES;"
 echo "${commands}" | sudo /usr/bin/mysql -u root -pctfd
 SCRIPT
 
 # Start development server in a tmux session
 $startServer= <<SCRIPT
 source /usr/share/virtualenvwrapper/virtualenvwrapper_lazy.sh
-workon ctfd
+workon xploitx
 
-export DATABASE_URL="mysql+pymysql://ctfduser:ctfd@localhost/ctfd"
+export DATABASE_URL="mysql+pymysql://ctfduser:xploitx@localhost/xploitx"
 
 cd /vagrant
 python manage.py db upgrade
 
-echo "Starting CTFd"
-tmux new-session -d -n "ctfd" -c "/vagrant" -s "ctfd" "gunicorn --bind 0.0.0.0:8000 -w 4 'CTFd:create_app()'"
+echo "Starting XPLOITX"
+tmux new-session -d -n "xploitx" -c "/vagrant" -s "xploitx" "gunicorn --bind 0.0.0.0:8000 -w 4 'XPLOITX:create_app()'"
 SCRIPT
 
 Vagrant.configure("2") do |config|

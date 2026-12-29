@@ -2,7 +2,7 @@
 
 import string
 
-from CTFd.utils.encoding import base64decode, base64encode, hexdecode, hexencode
+from CTFplatform.utils.encoding import base64decode, base64encode, hexdecode, hexencode
 
 
 def test_hexencode():

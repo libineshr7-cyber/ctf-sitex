@@ -1,6 +1,6 @@
-from CTFd import create_app
-from CTFd.utils import config
-from CTFd.utils.exports import export_ctf
+from CTFplatform import create_app
+from CTFplatform.utils import config
+from CTFplatform.utils.exports import export_ctf
 
 import datetime
 import sys

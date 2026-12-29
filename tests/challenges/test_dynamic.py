@@ -1,9 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.models import Challenges
-from CTFd.plugins.dynamic_challenges import DynamicChallenge, DynamicValueChallenge
-from CTFd.utils.security.signing import hmac
+from CTFplatform.models import Challenges
+from CTFplatform.plugins.dynamic_challenges import (
+    DynamicChallenge,
+    DynamicValueChallenge,
+)
+from CTFplatform.utils.security.signing import hmac
 from tests.helpers import (
     FakeRequest,
     create_ctfd,

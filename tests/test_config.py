@@ -3,10 +3,10 @@
 
 from werkzeug.exceptions import SecurityError
 
-from CTFd.config import TestingConfig
-from CTFd.models import Configs, Users, db
-from CTFd.utils import get_config
-from CTFd.utils.crypto import verify_password
+from CTFplatform.config import TestingConfig
+from CTFplatform.models import Configs, Users, db
+from CTFplatform.utils import get_config
+from CTFplatform.utils.crypto import verify_password
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

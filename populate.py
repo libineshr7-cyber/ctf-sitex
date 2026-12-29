@@ -6,9 +6,14 @@ import hashlib
 import random
 import argparse
 
-from CTFd import create_app
-from CTFd.cache import clear_challenges, clear_config, clear_standings, clear_pages
-from CTFd.models import (
+from CTFplatform import create_app
+from CTFplatform.cache import (
+    clear_challenges,
+    clear_config,
+    clear_standings,
+    clear_pages,
+)
+from CTFplatform.models import (
     Users,
     Teams,
     Challenges,

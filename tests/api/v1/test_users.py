@@ -3,10 +3,10 @@
 
 from freezegun import freeze_time
 
-from CTFd.models import Awards, Fails, Solves, Users
-from CTFd.schemas.users import UserSchema
-from CTFd.utils import set_config
-from CTFd.utils.crypto import verify_password
+from CTFplatform.models import Awards, Fails, Solves, Users
+from CTFplatform.schemas.users import UserSchema
+from CTFplatform.utils import set_config
+from CTFplatform.utils.crypto import verify_password
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

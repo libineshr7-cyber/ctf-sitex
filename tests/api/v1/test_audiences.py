@@ -1,4 +1,4 @@
-from CTFd.models import AudienceMembers, Audiences
+from CTFplatform.models import AudienceMembers, Audiences
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

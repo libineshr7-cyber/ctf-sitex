@@ -1,7 +1,4 @@
-# Translations template for CTFd.
-# Copyright (C) 2025 CTFd LLC
-# This file is distributed under the same license as the CTFd project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+# Translations template for XPLOITX.
 #
 #, fuzzy
 msgid ""

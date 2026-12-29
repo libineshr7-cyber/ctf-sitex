@@ -6,7 +6,7 @@ import pathlib
 import shutil
 from io import BytesIO
 
-from CTFd.models import ChallengeFiles, Challenges, Files
+from CTFplatform.models import ChallengeFiles, Challenges, Files
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

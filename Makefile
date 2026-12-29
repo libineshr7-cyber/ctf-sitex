@@ -1,17 +1,17 @@
-PRETTIER := CTFd/themes/admin/node_modules/.bin/prettier
+PRETTIER := CTFplatform/themes/admin/node_modules/.bin/prettier
 
 lint:
-	ruff check CTFd/ migrations/ tests/
+	ruff check CTFplatform/ migrations/ tests/
 	ruff format --check --diff .
-	yarn --cwd CTFd/themes/admin lint
-	yarn --cwd CTFd/themes/core lint
+	yarn --cwd CTFplatform/themes/admin lint
+	yarn --cwd CTFplatform/themes/core lint
 	$(PRETTIER) --check '**/*.md'
 
 format:
-	ruff check --select I --fix CTFd/ migrations/ tests/
+	ruff check --select I --fix CTFplatform/ migrations/ tests/
 	ruff format .
-	yarn --cwd CTFd/themes/admin format
-	yarn --cwd CTFd/themes/core format
+	yarn --cwd CTFplatform/themes/admin format
+	yarn --cwd CTFplatform/themes/core format
 	$(PRETTIER) --write '**/*.md'
 
 # requirements.txt is generated from uv.lock for consumers that install with
@@ -20,7 +20,7 @@ requirements:
 	uv export --frozen --no-dev --no-hashes --no-emit-project --output-file requirements.txt
 
 test:
-	pytest -rf --cov=CTFd --cov-context=test --cov-report=xml \
+	pytest -rf --cov=XPLOITX --cov-context=test --cov-report=xml \
 		--ignore-glob="**/node_modules/" \
 		--ignore=node_modules/ \
 		-W ignore::sqlalchemy.exc.SADeprecationWarning \
@@ -38,16 +38,16 @@ shell:
 
 translations-init:
 	# make translations-init lang=af
-	pybabel init -i messages.pot -d CTFd/translations -l $(lang)
+	pybabel init -i messages.pot -d CTFplatform/translations -l $(lang)
 
 translations-extract:
 	pybabel extract -F babel.cfg -k lazy_gettext -k _l -o messages.pot .
 
 translations-update:
-	pybabel update --ignore-obsolete -i messages.pot -d CTFd/translations
+	pybabel update --ignore-obsolete -i messages.pot -d CTFplatform/translations
 
 translations-compile:
-	pybabel compile -f -d CTFd/translations
+	pybabel compile -f -d CTFplatform/translations
 
 translations-lint:
-	dennis-cmd lint CTFd/translations
+	dennis-cmd lint CTFplatform/translations

@@ -1,6 +1,6 @@
 from flask.cli import FlaskGroup
 
-from CTFd import create_app
+from CTFplatform import create_app
 
 app = create_app()
 

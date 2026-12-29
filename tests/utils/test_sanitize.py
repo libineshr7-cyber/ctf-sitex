@@ -1,6 +1,6 @@
 from collections import namedtuple
 
-from CTFd.utils.security.sanitize import sanitize_html
+from CTFplatform.utils.security.sanitize import sanitize_html
 
 Case = namedtuple("Case", ["input", "expected"])
 

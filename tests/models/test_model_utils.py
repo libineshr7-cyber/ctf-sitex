@@ -1,4 +1,4 @@
-from CTFd.models import (
+from CTFplatform.models import (
     Challenges,
     Comments,
     Files,

@@ -1,6 +1,6 @@
 import datetime
 
-from CTFd.models import SolutionFiles, Unlocks
+from CTFplatform.models import SolutionFiles, Unlocks
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

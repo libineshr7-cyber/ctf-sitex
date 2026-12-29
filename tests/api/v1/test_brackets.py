@@ -1,4 +1,4 @@
-from CTFd.models import Brackets, Users
+from CTFplatform.models import Brackets, Users
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

@@ -2,8 +2,8 @@
 python import.py export.zip
 """
 
-from CTFd import create_app
-from CTFd.utils.exports import import_ctf
+from CTFplatform import create_app
+from CTFplatform.utils.exports import import_ctf
 
 import sys
 

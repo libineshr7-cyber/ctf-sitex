@@ -6,9 +6,9 @@ from unittest.mock import patch
 from freezegun import freeze_time
 from sqlalchemy.exc import IntegrityError
 
-from CTFd.exceptions.challenges import ChallengeSolveException
-from CTFd.models import Challenges, Flags, Hints, Solves, Tags, Tracking, Users
-from CTFd.utils import set_config
+from CTFplatform.exceptions.challenges import ChallengeSolveException
+from CTFplatform.models import Challenges, Flags, Hints, Solves, Tags, Tracking, Users
+from CTFplatform.utils import set_config
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,
@@ -1096,7 +1096,7 @@ def test_api_challenge_attempt_post_duplicate_solve_race_condition():
 
         # Mock BaseChallenge.solve raising ChallengeSolveException - it's hard to trigger this race condition in tests
         # The exception should be handled and API should return an already_solved status
-        with patch("CTFd.plugins.challenges.BaseChallenge.solve") as mock_solve:
+        with patch("CTFplatform.plugins.challenges.BaseChallenge.solve") as mock_solve:
             exception = ChallengeSolveException("Duplicate solve")
             exception.__cause__ = IntegrityError(
                 "INSERT test...", {}, Exception("UNIQUE constraint failed")
@@ -1673,7 +1673,7 @@ def test_api_challenges_scheduled_at_update_for_every_challenge_type():
     """Every registered challenge type parses scheduled_at on update"""
     app = create_ctfd(enable_plugins=True)
     with app.app_context():
-        from CTFd.plugins.challenges import CHALLENGE_CLASSES
+        from CTFplatform.plugins.challenges import CHALLENGE_CLASSES
 
         challenge_types = list(CHALLENGE_CLASSES)
         assert "standard" in challenge_types
@@ -1732,7 +1732,7 @@ def test_api_challenges_scheduled_at_invalid_for_every_challenge_type():
     """Every registered challenge type rejects an unparseable scheduled_at"""
     app = create_ctfd(enable_plugins=True)
     with app.app_context():
-        from CTFd.plugins.challenges import CHALLENGE_CLASSES
+        from CTFplatform.plugins.challenges import CHALLENGE_CLASSES
 
         with login_as_user(app, "admin") as admin:
             for challenge_type in CHALLENGE_CLASSES:

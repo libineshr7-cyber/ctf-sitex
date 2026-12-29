@@ -1,8 +1,14 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.models import Challenges, SolutionFiles, Solutions, SolutionUnlocks, Unlocks
-from CTFd.utils import set_config
+from CTFplatform.models import (
+    Challenges,
+    SolutionFiles,
+    Solutions,
+    SolutionUnlocks,
+    Unlocks,
+)
+from CTFplatform.utils import set_config
 from tests.helpers import (
     create_ctfd,
     ctftime,

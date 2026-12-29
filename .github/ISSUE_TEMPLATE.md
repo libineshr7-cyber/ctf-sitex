@@ -6,7 +6,7 @@ If this is a feature request please describe the behavior that you'd like to see
 
 **Environment**:
 
-- CTFd Version/Commit:
+- XPLOITX Version/Commit:
 - Operating System:
 - Web Browser and Version:
 

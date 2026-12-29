@@ -91,7 +91,7 @@
 **Deployment**
 
 - Fix upload permissions error by using a sidecar container to set permissions in mounted folders
-  - In CTFd 4.0 we will likely migrate to named volumes or similar to allow removal of this permissions sidecar container
+  - In XPLOITX 4.0 we will likely migrate to named volumes or similar to allow removal of this permissions sidecar container
 - Disable CSRF check for static theme content on the `views.themes_beta` endpoint and when accessed via read-only methods
 
 **Translations**
@@ -116,7 +116,7 @@
 
 - Add `Ratelimiteds` submission class
 - Add `BaseChallenge.ratelimited()` method which creates `Ratelimiteds` submissions
-- Add `force_all` parameter to `CTFd.plugins.migrations.upgrade()` to allow plugins to decide if they want to force run all migrations
+- Add `force_all` parameter to `XPLOITX.plugins.migrations.upgrade()` to allow plugins to decide if they want to force run all migrations
 - Add `app.overridden_functions` global which allows plugin developers to override functions that support the behavior
 - Raise `ChallengeSolveException` in `BaseChallenge.solve()` when encountering a duplicate solve situation
 
@@ -126,7 +126,7 @@
 
 **Deployment**
 
-- The provided Docker Compose file will no longer use the `root` user and instead use the provided `ctfd` user
+- The provided Docker Compose file will no longer use the `root` user and instead use the provided `xploitx` user
 - Add `PUT` method to IP address tracking
 
 **Translations**
@@ -145,7 +145,7 @@
 - Integrates dynamic scoring into the standard challenge type
   - All challenges will now have `initial`, `decay`, `minimum`, `function` columns available through the standard challenge type
   - Scoring logic for challenges can be configured with the `function` field
-  - The dynamic value challenge plugin will remain supported until CTFd 4.0
+  - The dynamic value challenge plugin will remain supported until XPLOITX 4.0
 - Add `solved` solution visibility to challenge solutions
   - This only allows a user to view a challenge's solution if they've solved the associated challenge
 
@@ -160,7 +160,7 @@
 
 **Themes**
 
-- CTFd.js has been bumped to `0.0.19`
+- XPLOITX.js has been bumped to `0.0.19`
 - `challenges.js` now has additional functions `getSolutionState` and `setSolutionId` to allow the UI to determine if a solution is accessible
 
 **Deployment**
@@ -180,7 +180,7 @@
 **General**
 
 - Admins can now configure whether users can see their past submissions
-- Admins can now store challenge solutions within CTFd to be viewed by users
+- Admins can now store challenge solutions within XPLOITX to be viewed by users
 - Participants can now leave upvotes/downvotes on challenges as well as their review of a challenge
   - Ratings/Votes can be configured to be viewed by participants or only admins
   - Reviews are only visible by admins
@@ -196,7 +196,7 @@
 - Hints can now have a title that is shown before unlocking
 - Hints now always require unlocking even if they require no cost
   - Prevents accidental viewing and improves tracking of hint usage
-- CTFd will now store a tracking event under `challenges.open` in the Tracking table when a challenge is opened for the first time by a user
+- XPLOITX will now store a tracking event under `challenges.open` in the Tracking table when a challenge is opened for the first time by a user
 - Challenges now report whether a flag is correct or incorrect even if the challenge has already been solved
 - Fixes issue where admins could not download challenge files before CTF start when downloading anonymously
 
@@ -229,7 +229,7 @@
 - Added `PRESET_ADMIN_NAME`, `PRESET_ADMIN_EMAIL`, `PRESET_ADMIN_PASSWORD`, and `PRESET_ADMIN_TOKEN` to `config.ini` for pre-creating an admin user
   - Useful for automated deployments and ensuring a known admin token exists
 - Added `PRESET_CONFIGS` to `config.ini` for pre-setting server-side configs
-  - Useful for configuring CTFd without completing setup or using the API
+  - Useful for configuring XPLOITX without completing setup or using the API
 - Added `EMAIL_CONFIRMATION_REQUIRE_INTERACTION` to `config.ini` to require additional interaction for email confirmation links
   - Improves compatibility with certain anti-phishing defenses
 - Email confirmation is now enabled whenever email sending is available
@@ -240,13 +240,13 @@
 **Plugins**
 
 - Challenge Type Plugins should now return a `ChallengeResponse` object instead of a `(status, message)` tuple
-  - Existing behavior is supported until CTFd 4.0
+  - Existing behavior is supported until XPLOITX 4.0
 - Added `BaseChallenge.partial` for challenge classes to indicate partial solves (for `all` flag logic)
 
 **Themes**
 
 - The `core-beta` theme has been promoted to `core`
-  - The `core-beta` repo has been replaced with the [core-theme repo](https://github.com/CTFd/core-theme). Future changes should be made in the main CTFd repo and these changes will be copied over to the core-theme repo.
+  - The `core-beta` repo has been replaced with the [core-theme repo](https://github.com/XPLOITX/core-theme). Future changes should be made in the main XPLOITX repo and these changes will be copied over to the core-theme repo.
 - The previous `core` theme has been deprecated and renamed `core-deprecated`
 
 # 3.7.7 / 2025-04-14
@@ -271,7 +271,7 @@
 
 **Security**
 
-- Added the `TRUSTED_HOSTS` configuration to more easily restrict CTFd to valid host names
+- Added the `TRUSTED_HOSTS` configuration to more easily restrict XPLOITX to valid host names
 
 **General**
 
@@ -356,7 +356,7 @@
 
 - Add a Localization section in the Config Panel
 - Add the Default Language config in the Admin Panel to allow admins to configure a default language
-  - Previously CTFd would default to an auto-detected language specified by the user's browser. This setting allows for that default to be set by the admin instead of auto-detected.
+  - Previously XPLOITX would default to an auto-detected language specified by the user's browser. This setting allows for that default to be set by the admin instead of auto-detected.
 
 **Translations**
 
@@ -379,7 +379,7 @@
 
 **Deployment**
 
-- CTFd will now add the `Cross-Origin-Opener-Policy` response header to all responses with the default value of `same-origin-allow-popups`
+- XPLOITX will now add the `Cross-Origin-Opener-Policy` response header to all responses with the default value of `same-origin-allow-popups`
 - Add `CROSS_ORIGIN_OPENER_POLICY` setting to control the `Cross-Origin-Opener-Policy` header
 
 # 3.7.1 / 2024-05-31
@@ -416,8 +416,8 @@
 
 - MariaDB version provided in docker-compose.yml has been updated to `10.11`
 - Static assets (theme files, static files) will now return a Cache-Control header with a `max-age` of 3600
-- Add the `/debug` endpoint to show CTFd debugging information
-  - Currently showing the IP address that CTFd is seeing for the request and the request headers
+- Add the `/debug` endpoint to show XPLOITX debugging information
+  - Currently showing the IP address that XPLOITX is seeing for the request and the request headers
   - `/debug` will only be enabled if the `SAFE_MODE` config is enabled
 
 # 3.7.0 / 2024-02-26
@@ -429,7 +429,7 @@
 - Add Scoreboard Brackets feature to have multiple sub-scoreboards within the main scoreboard
   - Admins can add a bracket for users/teams which must be selected during the registration process. Within the scoreboard, accounts can be organized by bracket in addition to seeing the full list
 - Calculate a files sha1sum on upload for future local change detection purposes
-- Allow API clients (CTFd, ctfcli, etc) to control the location of an uploaded file
+- Allow API clients (XPLOITX, ctfcli, etc) to control the location of an uploaded file
 - Allow challenge CSVs to contain JSON in the hints and flags columns so that admins can import more complex data
 - Fix issue where hints could not be unlocked during freeze time
 - Use the CTF name to be the default index page name
@@ -460,10 +460,10 @@
 
 - Update base image to `python:3.11-slim-bookworm`
 - Added prefix option to S3 uploader under `AWS_S3_CUSTOM_PREFIX`
-  - This allows CTFd to store files under a folder of an S3 bucket
+  - This allows XPLOITX to store files under a folder of an S3 bucket
 - Raise exception if a built-in config is defined in the extra config section in config.ini
-- CTFd will wait for an import to complete before starting
-  - This tries to address issues where starting CTFd during an import can interfere with the import
+- XPLOITX will wait for an import to complete before starting
+  - This tries to address issues where starting XPLOITX during an import can interfere with the import
 - Add Pillow version 10.1.0 as a dependency
 - Update boto3 version to 1.34.39
 - Update isort version to 5.13.2
@@ -506,7 +506,7 @@
 **General**
 
 - Translations support for Spanish, Polish, German, Chinese
-  - If you wish to fix or maintain a language translation please join at CTFd's public [POEditor page](https://poeditor.com/join/project/p5jhdcrlm7).
+  - If you wish to fix or maintain a language translation please join at XPLOITX's public [POEditor page](https://poeditor.com/join/project/p5jhdcrlm7).
 - Add a total user registration limit option
 - Dynamic value challenges can now choose between linear and logarithmic decay functions
 - Free hints are now visible by unauthenticated users if challenges are visible by unauthenticated users
@@ -526,7 +526,7 @@
 
 **Deployment**
 
-- Add new envvar `SKIP_DB_PING` to instruct the CTFd Docker image to not test if the database server is available
+- Add new envvar `SKIP_DB_PING` to instruct the XPLOITX Docker image to not test if the database server is available
 - Add new config `AWS_S3_ADDRESSING_STYLE`
   - Support selecting the [S3 addressing style](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html#access-bucket-console-ex). It defaults to "auto" as when it's not set, but can also be set to `virtual` or `path`
 - Add new config `AWS_S3_CUSTOM_DOMAIN` which specifies a domain that replaces the default one in presigned download URLs
@@ -545,7 +545,7 @@
 
 **Themes**
 
-- core-beta is now provided in all CTFd instances
+- core-beta is now provided in all XPLOITX instances
 - core-beta is the default theme during setup
 
 # 3.5.3 / 2023-06-08
@@ -574,11 +574,11 @@
 
 - Slim down Docker image by removing several dependencies not needed for production usage
   - The image size has been reduced from 648MB to 398MB
-- In the Docker image run CTFd in a virtual environment located at `/opt/venv`
+- In the Docker image run XPLOITX in a virtual environment located at `/opt/venv`
 - Add freezegun to application dependencies
 - Bump dependencies for pybluemonday, redis, SQLAlchemy-Utils, python-geoacumen-city
 - Fix race conditions on cache healthcheck
-- Fix situations where numeric config items in config.ini could cause CTFd to not start
+- Fix situations where numeric config items in config.ini could cause XPLOITX to not start
 
 # 3.5.1 / 2023-01-23
 
@@ -616,9 +616,9 @@
 **Deployment**
 
 - Imports have been disabled when running with a SQLite database backend
-  - See https://github.com/CTFd/CTFd/issues/2131
-- Added `/healthcheck` endpoint to check if CTFd is ready
-- There are now ARM Docker images for OSS CTFd
+  - See https://github.com/XPLOITX/XPLOITX/issues/2131
+- Added `/healthcheck` endpoint to check if XPLOITX is ready
+- There are now ARM Docker images for OSS XPLOITX
 - Bump dependencies for passlib, bcrypt, requests, gunicorn, gevent, python-geoacumen-city, cmarkgfm
 - Properly load `SAFE_MODE` config from environment variable
 - The `AWS_S3_REGION` config has been added to allow specifying an S3 region. The default is `us-east-1`
@@ -642,17 +642,17 @@
 - Adds support for `config.json` to have multiple paths to add to the Plugins dropdown in the Admin Panel
 - Plugins and their migrations now have access to the `get_all_tables` and `get_columns_for_table` functions
 - Email sending functions have now been seperated into classes that can be customized via plugins.
-  - Add `CTFd.utils.email.providers.EmailProvider`
-  - Add `CTFd.utils.email.providers.mailgun.MailgunEmailProvider`
-  - Add `CTFd.utils.email.providers.smtp.SMTPEmailProvider`
-  - Deprecate `CTFd.utils.email.mailgun.sendmail`
-  - Deprecate `CTFd.utils.email.smtp.sendmail`
+  - Add `XPLOITX.utils.email.providers.EmailProvider`
+  - Add `XPLOITX.utils.email.providers.mailgun.MailgunEmailProvider`
+  - Add `XPLOITX.utils.email.providers.smtp.SMTPEmailProvider`
+  - Deprecate `XPLOITX.utils.email.mailgun.sendmail`
+  - Deprecate `XPLOITX.utils.email.smtp.sendmail`
 
 **Themes**
 
 - The beta interface `Assets.manifest_css` has been removed
 - `event-source-polyfill` is now pinned to 1.0.19.
-  - See https://github.com/CTFd/CTFd/issues/2159
+  - See https://github.com/XPLOITX/XPLOITX/issues/2159
   - Note that we will not be using this polyfill starting with the `core-beta` theme.
 - Add autofocus to text fields on authentication pages
 
@@ -669,7 +669,7 @@
 - Imports now happen in the background so that admins can watch the status of the import
   - Add progress tracking to backup/export importing
   - Add `GET /admin/import` to see status of import
-  - The public user facing portion of CTFd is now disabled during imports
+  - The public user facing portion of XPLOITX is now disabled during imports
 - Fix issue where custom field entries for Users and Teams would be misaligned in the scoreboard CSV export
 - Show admins the email server error message when email sending fails
 - Fix issue where the current theme cannot be found in list of themes
@@ -703,13 +703,13 @@
 
 **Plugins**
 
-- `CTFd._internal.challenge.render` and `CTFd._internal.challenge.renderer` in the `view.js` Challenge type file has been deprecated. Instead Challenge plugins should refer to the `challenge.html` attribute provided by the API. Essentially CTFd is moving to having markdown & HTML rendered by the server instead of rendering on the client.
+- `XPLOITX._internal.challenge.render` and `XPLOITX._internal.challenge.renderer` in the `view.js` Challenge type file has been deprecated. Instead Challenge plugins should refer to the `challenge.html` attribute provided by the API. Essentially XPLOITX is moving to having markdown & HTML rendered by the server instead of rendering on the client.
 
 **Themes**
 
-- Create the [`core-beta` theme](https://github.com/CTFd/core-beta) and begin documenting the creation of themes using Vite
-- Add `userName` and `userEmail` to the CTFd init object in `base.html` for easier integration with other JavaScript code
-- Add `teamId` and `teamName` to the CTFd init object in `base.html` for easier integration with other JavaScript code
+- Create the [`core-beta` theme](https://github.com/XPLOITX/core-beta) and begin documenting the creation of themes using Vite
+- Add `userName` and `userEmail` to the XPLOITX init object in `base.html` for easier integration with other JavaScript code
+- Add `teamId` and `teamName` to the XPLOITX init object in `base.html` for easier integration with other JavaScript code
 - Adds the `Assets` constant to access front end assets from Jinja templates
 - Adds a `views.themes_beta` route to avoid the `.dev`/`.min` extension being added automatically to frontend asset urls
 
@@ -759,7 +759,7 @@
 - Improve CSV import error reporting and validation
 - Fix non-clickable checkbox label in user creation form in Admin Panel
 - Allow submissions per minute ratelimit to be configurable in Admin Panel
-- Add a link in the Pages Editor to the [Page Variables documentation page](https://docs.ctfd.io/docs/pages/variables/)
+- Add a link in the Pages Editor to the [Page Variables documentation page](https://xploitxctf.me)
 
 **Themes**
 
@@ -768,7 +768,7 @@
 
 **Deployment**
 
-- Serve all assets from CTFd regardless of internet availability (i.e. fonts and font-awesome)
+- Serve all assets from XPLOITX regardless of internet availability (i.e. fonts and font-awesome)
 - Fix regression in `REVERSE_PROXY` to allow comma seperated integers
 - Bump `flask-restx` to 0.5.1
 - Bump `pybluemonday` to 0.0.9
@@ -812,8 +812,8 @@
 
 **Themes**
 
-- CTFd now has the `THEME_FALLBACK` option enabled by default. This allows users to provide incomplete themes. Missing theme files will be provided from the built-in core theme
-- CTFd will now pass the title of a Page over to the template when rendering
+- XPLOITX now has the `THEME_FALLBACK` option enabled by default. This allows users to provide incomplete themes. Missing theme files will be provided from the built-in core theme
+- XPLOITX will now pass the title of a Page over to the template when rendering
 - No longer show the token type in user settings
 - Added `window.BETA_sortChallenges` to `/challenges` so that theme code can more easily define how to sort challenges
   - Note that this functionality is beta because we expect to revamp the entire themes system
@@ -852,8 +852,8 @@
 - Make `.dockerignore` ignore `node_modules` in any subdirectory
 - Added `solves` and `solved_by_me` fields to the Swagger documentation for Challenges
 - Dynamic challenges will now take their initial valuation from the `inital` keyword instead of the previous `value` keyword.
-  - This allows ctfcli to manage dynamic challenges. See https://github.com/CTFd/CTFd/issues/1875
-- Added a timestamp to a CTFd export's filename
+  - This allows ctfcli to manage dynamic challenges. See https://github.com/XPLOITX/XPLOITX/issues/1875
+- Added a timestamp to a XPLOITX export's filename
 - Deleting uploads under the Filesystem upload provider will now delete the parent folder as well as the target file
 
 # 3.3.1 / 2021-07-15
@@ -884,7 +884,7 @@
 **Themes**
 
 - Add a `THEME_FALLBACK` config to help develop themes.
-  - `THEME_FALLBACK` will configure CTFd to try to find missing theme files in the default built-in `core` theme.
+  - `THEME_FALLBACK` will configure XPLOITX to try to find missing theme files in the default built-in `core` theme.
   - This makes it easier to develop themes or use incomplete themes.
 - Allow for one theme to reference and inherit from another theme through approaches like `{% extends "core/page.html" %}`
 - Allow for the automatic date rendering format to be overridden by specifying a `data-time-format` attribute.
@@ -927,9 +927,9 @@
 
 - Rewrite the HTML santiziation feature (controlled by `HTML_SANITIZATION`) to use the `pybluemonday` library instead of `lxml`/`html5lib`
   - Note that this feature is still in beta
-- Cache Docker builds more by copying and installing Python dependencies before copying CTFd
+- Cache Docker builds more by copying and installing Python dependencies before copying XPLOITX
 - Change the default emails slightly and rework confirmation email page to make some recommendations clearer
-- Use `examplectf.com` as testing/development domain instead of `ctfd.io`
+- Use `examplectf.com` as testing/development domain instead of `xploitxctf.me`
 - Fix issue where user's name and email would not appear in logs properly
 - Add more linting by also linting with `flake8-comprehensions` and `flake8-bugbear`
 - Add `.pyc` files and `__pycache__` to `.dockerignore`
@@ -960,7 +960,7 @@
 **API**
 
 - Addition of `POST /api/v1/teams/me/members` to generate invite tokens for teams
-- Fixed an issue in `POST /api/v1/awards` where CTFd would 500 when a user could not be found by the provided `user_id`
+- Fixed an issue in `POST /api/v1/awards` where XPLOITX would 500 when a user could not be found by the provided `user_id`
 - `POST /api/v1/unlocks` in teams mode now uses the team's score to determine if a user can purchase a hint
   - Properly check for existing unlocks in teams mode in `POST /api/v1/unlocks`
 - `/api/v1/notifications` and `/api/v1/notifications/[notification_id]` now have an html parameter which specifies the rendered content of the notification content
@@ -1056,7 +1056,7 @@
 
 - Loosen team password confirmation in team settings to also accept the team captain's password to make it easier to change the team password
 - Adds the ability to add custom user and team fields for registration/profile settings.
-- Improve Notifications pubsub events system to use a subscriber per server instead of a subscriber per browser. This should improve the reliability of CTFd at higher load and make it easier to deploy the Notifications system
+- Improve Notifications pubsub events system to use a subscriber per server instead of a subscriber per browser. This should improve the reliability of XPLOITX at higher load and make it easier to deploy the Notifications system
 
 **Admin Panel**
 
@@ -1084,9 +1084,9 @@
 - Make gevent default in serve.py and add a `--disable-gevent` switch in serve.py
 - Add `tenacity` library for retrying logic
 - Add `pytest-sugar` for slightly prettier pytest output
-- Add a `listen()` method to `CTFd.utils.events.EventManager` and `CTFd.utils.events.RedisEventManager`.
-  - This method should implement subscription for a CTFd worker to whatever underlying notification system there is. This should be implemented with gevent or a background thread.
-  - The `subscribe()` method (which used to implement the functionality of the new `listen()` function) now only handles passing notifications from CTFd to the browser. This should also be implemented with gevent or a background thread.
+- Add a `listen()` method to `XPLOITX.utils.events.EventManager` and `XPLOITX.utils.events.RedisEventManager`.
+  - This method should implement subscription for a XPLOITX worker to whatever underlying notification system there is. This should be implemented with gevent or a background thread.
+  - The `subscribe()` method (which used to implement the functionality of the new `listen()` function) now only handles passing notifications from XPLOITX to the browser. This should also be implemented with gevent or a background thread.
 
 # 3.0.2 / 2020-08-23
 
@@ -1112,8 +1112,8 @@
 
 **API**
 
-- Fix regression for creating hints via ctfcli. See #1582 for details. https://github.com/CTFd/CTFd/issues/1582.
-- Deprecate `CTFd.api.v1.helpers.models.build_model_filters` and wrap it to `CTFd.utils.helpers.models.build_model_filters`
+- Fix regression for creating hints via ctfcli. See #1582 for details. https://github.com/XPLOITX/XPLOITX/issues/1582.
+- Deprecate `XPLOITX.api.v1.helpers.models.build_model_filters` and wrap it to `XPLOITX.utils.helpers.models.build_model_filters`
 
 **Themes**
 
@@ -1135,31 +1135,31 @@
 
 ## Changelog Summary
 
-The CTFd v3 Changelog represents the changes from v2.5.0 to v3. It is a summarized version of the changes that occured in all CTFd v3 beta/alpha releases.
+The XPLOITX v3 Changelog represents the changes from v2.5.0 to v3. It is a summarized version of the changes that occured in all XPLOITX v3 beta/alpha releases.
 
-CTFd v3 contains some breaking changes but many plugins remain compatible. Themes will need some minor changes to be compatible with v3.
+XPLOITX v3 contains some breaking changes but many plugins remain compatible. Themes will need some minor changes to be compatible with v3.
 
-These changes are made with great consideration to existing installations and for the health of the overall CTFd project. If you rely on specific behavior, you can always download the last CTFd v2 release on Github. Official plugin/theme updates will be sent to the email addresses on file.
+These changes are made with great consideration to existing installations and for the health of the overall XPLOITX project. If you rely on specific behavior, you can always download the last XPLOITX v2 release on Github. Official plugin/theme updates will be sent to the email addresses on file.
 
-The major changes in CTFd v3 are as follows with the detailed changelog beneath:
+The major changes in XPLOITX v3 are as follows with the detailed changelog beneath:
 
 - ### Server Side HTML/Markdown Rendering
 
-HTML rendering in some cases (challenge description rendering, hint content rendering) has been moved to the server side. Previously it was rendered by the browser but this led to a lot of duplicated behavior and complexity in some plugins. Rendering that HTML content on the server allows CTFd to take more advantage of theme content and reduce duplicated code across themes.
+HTML rendering in some cases (challenge description rendering, hint content rendering) has been moved to the server side. Previously it was rendered by the browser but this led to a lot of duplicated behavior and complexity in some plugins. Rendering that HTML content on the server allows XPLOITX to take more advantage of theme content and reduce duplicated code across themes.
 
-In addition, HTML sanitization can be enabled on the CTFd installation to prevent the injection of malicious scripts in HTML content.
+In addition, HTML sanitization can be enabled on the XPLOITX installation to prevent the injection of malicious scripts in HTML content.
 
 - ### CommonMark
 
-CTFd now uses [CommonMark](https://commonmark.org/) for HTML/Markdown rendering. This leads to much more consistent rendering of HTML/Markdown content.
+XPLOITX now uses [CommonMark](https://commonmark.org/) for HTML/Markdown rendering. This leads to much more consistent rendering of HTML/Markdown content.
 
 In some cases, this can break your HTML output. You can use our [development testing script](https://gist.github.com/ColdHeat/085c47359ab86c18864135a198cbe505) to check if your HTML output will change and correct it accordingly.
 
 - ### Forms, Nonces, Sessions
 
-CTFd no longer directly injects values into the global session object for a theme. You may have used this as `{{ nonce }}` or `{{ id }}`. Instead these values should be accessed via the `Session` global as so: `{{ Session.nonce }}`.
+XPLOITX no longer directly injects values into the global session object for a theme. You may have used this as `{{ nonce }}` or `{{ id }}`. Instead these values should be accessed via the `Session` global as so: `{{ Session.nonce }}`.
 
-All of the public facing forms in CTFd have been converted to form globals with WTForms. You can access them via the `Form` global in Jinja. For example, `{{ Forms.auth.LoginForm() }}`. A `{{ form.nonce() }}` function is available on all forms for easier access to the CSRF nonce as well.
+All of the public facing forms in XPLOITX have been converted to form globals with WTForms. You can access them via the `Form` global in Jinja. For example, `{{ Forms.auth.LoginForm() }}`. A `{{ form.nonce() }}` function is available on all forms for easier access to the CSRF nonce as well.
 
 Old forms will still work if the nonce used in the form is updated to `{{ Session.nonce }}`.
 
@@ -1167,17 +1167,17 @@ Values provided by configuration and plugins can now be accessed via the `Config
 
 - ### Challenge Type Plugin Enhancements
 
-Challenge type plugins now have better re-useability with the rest of CTFd. Plugin code no longer needs to copy unchanged methods over from the base challenge plugin classes.
+Challenge type plugins now have better re-useability with the rest of XPLOITX. Plugin code no longer needs to copy unchanged methods over from the base challenge plugin classes.
 
 In addition, challenge HTML is now rendered on the server side using a new `challenge.html` file provided by the current theme. This means that the theme effectively controls how a challenge should look overall, but the challenge plugin controls the overall content.
 
 - ### Python 3
 
-CTFd v3 is Python 3 only.
+XPLOITX v3 is Python 3 only.
 
 - ### Docker image based on Debian
 
-The Docker image used in CTFd is now based on Debian.
+The Docker image used in XPLOITX is now based on Debian.
 
 - ### config.ini
 
@@ -1187,7 +1187,7 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **General**
 
-- CTFd is now Python 3 only
+- XPLOITX is now Python 3 only
 - Render markdown with the CommonMark spec provided by `cmarkgfm`
 - HTML/Markdown content is now rendered on the server side in most cases.
   - This includes challenge descriptions, hint content, and page content
@@ -1197,7 +1197,7 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 - User sessions no longer store any user-specific attributes.
   - Sessions only store the user's ID, CSRF nonce, and an hmac of the user's password
   - This allows for session invalidation on password changes
-- The user facing side of CTFd now has user and team searching
+- The user facing side of XPLOITX now has user and team searching
 - Accept additional profile fields during registration (affiliation, website, country)
   - This does not add additional inputs. Themes or additional JavaScript can add the form inputs.
 
@@ -1237,9 +1237,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 - Challenge plugins have changed in structure to better allow integration with themes and prevent obtrusive Javascript/XSS.
   - Challenge rendering now uses `challenge.html` from the provided theme.
-  - Accessing the challenge view content is now provided by `/api/v1/challenges/<challenge_id>` in the `view` section. This allows for HTML to be properly sanitized and rendered by the server allowing CTFd to remove client side Jinja rendering.
+  - Accessing the challenge view content is now provided by `/api/v1/challenges/<challenge_id>` in the `view` section. This allows for HTML to be properly sanitized and rendered by the server allowing XPLOITX to remove client side Jinja rendering.
   - `challenge.html` now specifies what's required and what's rendered by the theme. This allows the challenge plugin to avoid having to deal with aspects of the challenge besides the description and input.
-  - A more complete migration guide will be provided when CTFd v3 leaves beta
+  - A more complete migration guide will be provided when XPLOITX v3 leaves beta
 - Display current attempt count in challenge view when max attempts is enabled
 - `get_standings()`, `get_team_stanadings()`, `get_user_standings()` now has a fields keyword argument that allows for specificying additional fields that SQLAlchemy should return when building the response set.
   - Useful for gathering additional data when building scoreboard pages
@@ -1250,8 +1250,8 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 - Enable SQLAlchemy's `pool_pre_ping` by default to reduce the likelihood of database connection issues
 - Mailgun email settings are now deprecated. Admins should move to SMTP email settings instead.
-- Postgres is now considered a second class citizen in CTFd. It is tested against but not a main database backend. If you use Postgres, you are entirely on your own with regards to supporting CTFd.
-- Docker image now uses Debian instead of Alpine. See https://github.com/CTFd/CTFd/issues/1215 for rationale.
+- Postgres is now considered a second class citizen in XPLOITX. It is tested against but not a main database backend. If you use Postgres, you are entirely on your own with regards to supporting XPLOITX.
+- Docker image now uses Debian instead of Alpine. See https://github.com/XPLOITX/XPLOITX/issues/1215 for rationale.
 - `docker-compose.yml` now uses a non-root user to connect to MySQL/MariaDB
 - `config.py` should no longer be editting for configuration, instead edit `config.ini` or the environment variables in `docker-compose.yml`
 
@@ -1264,9 +1264,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 - Certain static strings have been converted into Enums for better re-useability throughout the code base
 - Switch to using Github Actions for testing and linting
 - Better handling of missing challenge types. Missing challenge types no longer bring down all other challenges.
-- Documentation has been seperated out into a seperate repo (https://github.com/CTFd/docs).
+- Documentation has been seperated out into a seperate repo (https://github.com/XPLOITX/docs).
 - Documentation hosting has moved from ReadTheDocs to Netlify
-- Any links in the codebase to help.ctfd.io have been changed to docs.ctfd.io.
+- Any links in the codebase to help.xploitxctf.me have been changed to docs.xploitxctf.me.
 
 # 3.0.0b3 / 2020-07-22
 
@@ -1317,9 +1317,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **Documentation**
 
-- Documentation has been seperated out into a seperate repo (https://github.com/CTFd/docs).
+- Documentation has been seperated out into a seperate repo (https://github.com/XPLOITX/docs).
 - Documentation hosting has moved from ReadTheDocs to Netlify
-- Any links in the codebase to help.ctfd.io have been changed to docs.ctfd.io.
+- Any links in the codebase to help.xploitxctf.me have been changed to docs.xploitxctf.me.
 
 # 3.0.0a2 / 2020-07-09
 
@@ -1354,15 +1354,15 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **General**
 
-- CTFd is now Python 3 only
+- XPLOITX is now Python 3 only
 - Render markdown with the CommonMark spec provided by `cmarkgfm`
 - Render markdown stripped of any malicious JavaScript or HTML.
-  - This is a significant change from previous versions of CTFd where any HTML content from an admin was considered safe.
+  - This is a significant change from previous versions of XPLOITX where any HTML content from an admin was considered safe.
 - Inject `Config`, `User`, `Team`, `Session`, and `Plugin` globals into Jinja
 - User sessions no longer store any user-specific attributes.
   - Sessions only store the user's ID, CSRF nonce, and an hmac of the user's password
   - This allows for session invalidation on password changes
-- The user facing side of CTFd now has user and team searching
+- The user facing side of XPLOITX now has user and team searching
 - GeoIP support now available for converting IP addresses to guessed countries
 
 **Admin Panel**
@@ -1395,9 +1395,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 - Challenge plugins have changed in structure to better allow integration with themes and prevent obtrusive Javascript/XSS.
   - Challenge rendering now uses `challenge.html` from the provided theme.
-  - Accessing the challenge view content is now provided by `/api/v1/challenges/<challenge_id>` in the `view` section. This allows for HTML to be properly sanitized and rendered by the server allowing CTFd to remove client side Jinja rendering.
+  - Accessing the challenge view content is now provided by `/api/v1/challenges/<challenge_id>` in the `view` section. This allows for HTML to be properly sanitized and rendered by the server allowing XPLOITX to remove client side Jinja rendering.
   - `challenge.html` now specifies what's required and what's rendered by the theme. This allows the challenge plugin to avoid having to deal with aspects of the challenge besides the description and input.
-  - A more complete migration guide will be provided when CTFd v3 leaves beta
+  - A more complete migration guide will be provided when XPLOITX v3 leaves beta
 - Display current attempt count in challenge view when max attempts is enabled
 - `get_standings()`, `get_team_stanadings()`, `get_user_standings()` now has a fields keyword argument that allows for specificying additional fields that SQLAlchemy should return when building the response set.
   - Useful for gathering additional data when building scoreboard pages
@@ -1408,8 +1408,8 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 - Enable SQLAlchemy's `pool_pre_ping` by default to reduce the likelihood of database connection issues
 - Mailgun email settings are now deprecated. Admins should move to SMTP email settings instead.
-- Postgres is now considered a second class citizen in CTFd. It is tested against but not a main database backend. If you use Postgres, you are entirely on your own with regards to supporting CTFd.
-- Docker image now uses Debian instead of Alpine. See https://github.com/CTFd/CTFd/issues/1215 for rationale.
+- Postgres is now considered a second class citizen in XPLOITX. It is tested against but not a main database backend. If you use Postgres, you are entirely on your own with regards to supporting XPLOITX.
+- Docker image now uses Debian instead of Alpine. See https://github.com/XPLOITX/XPLOITX/issues/1215 for rationale.
 - `docker-compose.yml` now uses a non-root user to connect to MySQL/MariaDB
 - `config.py` should no longer be editting for configuration, instead edit `config.ini` or the environment variables in `docker-compose.yml`
 
@@ -1468,9 +1468,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **Plugins**
 
-- Add `CTFd.plugins.get_plugin_names()` to get a list of available plugins
-- Add `CTFd.plugins.migrations.current()` to get the current revision of a plugin migration
-- Improve `CTFd.plugins.migrations.upgrade()` to be able to upgrade to a specific plugin migration
+- Add `XPLOITX.plugins.get_plugin_names()` to get a list of available plugins
+- Add `XPLOITX.plugins.migrations.current()` to get the current revision of a plugin migration
+- Improve `XPLOITX.plugins.migrations.upgrade()` to be able to upgrade to a specific plugin migration
 - Run plugin migrations during import process
 
 **Themes**
@@ -1492,7 +1492,7 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **Plugins**
 
-- Add the `CTFd.plugins.migrations` module to allow plugins to handle migrations. Plugins should now call `CTFd.plugins.migrations.upgrade` instead of `app.db.create_all` which will allow the plugin to have database migrations.
+- Add the `XPLOITX.plugins.migrations` module to allow plugins to handle migrations. Plugins should now call `XPLOITX.plugins.migrations.upgrade` instead of `app.db.create_all` which will allow the plugin to have database migrations.
 - Make Dynamic Challenges have a cascading deletion constraint against their respective Challenge row
 
 **Miscellaneous**
@@ -1554,13 +1554,13 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 **Miscellaneous**
 
 - Enable foreign key enforcement for SQLite. Only really matters for the debug server.
-- Remove the duplicated `get_config` from `CTFd.models`
+- Remove the duplicated `get_config` from `XPLOITX.models`
 - Fix possible email sending issues in Python 3 by using `EmailMessage`
 - Dont set User type in the user side session. Instead it should be set in the new user attributes
 - Fix flask-profiler and bump dependency to 1.8.1
 - Switch to using the `Faker` library for `populate.py` instead of hardcoded data
 - Add a `yarn lint` command to run eslint on JS files
-- Always insert the current CTFd version at the end of the import process
+- Always insert the current XPLOITX version at the end of the import process
 - Fix issue where files could not be downloaded on Windows
 
 # 2.3.3 / 2020-04-12
@@ -1596,7 +1596,7 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 **API**
 
 - Set `/api/v1/statistics/users` route to be admins_only
-- When POST'ing to `/api/v1/awards`, CTFd will look up a user's team ID if `team_id` is not specified
+- When POST'ing to `/api/v1/awards`, XPLOITX will look up a user's team ID if `team_id` is not specified
 
 **Admin Panel**
 
@@ -1628,12 +1628,12 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **General**
 
-- During setup, admins can register their email address with the CTFd LLC newsletter for news and updates
+- During setup, admins can register their email address with the XPLOITX LLC newsletter for news and updates
 - Fix editting hints from the admin panel
 - Allow admins to insert HTML code directly into the header and footer (end of body tag) of pages. This replaces and supercedes the custom CSS feature.
   - The `views.custom_css` route has been removed.
 - Admins can now customize the content of outgoing emails and inject certain variables into email content.
-- The `manage.py` script can now manipulate the CTFd Configs table via the `get_config` and `set_config` commands. (e.g. `python manage.py get_config ctf_theme` and `python manage.py set_config ctf_theme core`)
+- The `manage.py` script can now manipulate the XPLOITX Configs table via the `get_config` and `set_config` commands. (e.g. `python manage.py get_config ctf_theme` and `python manage.py set_config ctf_theme core`)
 
 **Themes**
 
@@ -1641,7 +1641,7 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 **Plugins**
 
-- Make `ezq` functions available to `CTFd.js` under `CTFd.ui.ezq`
+- Make `ezq` functions available to `XPLOITX.js` under `XPLOITX.ui.ezq`
 
 **Miscellaneous**
 
@@ -1650,9 +1650,9 @@ Instead of editting `config.py` directly, it's now a better idea to edit `config
 
 # 2.2.3 / 2020-01-21
 
-### This release includes a critical security fix for CTFd versions >= 2.0.0
+### This release includes a critical security fix for XPLOITX versions >= 2.0.0
 
-All CTFd administrators are recommended to take the following steps:
+All XPLOITX administrators are recommended to take the following steps:
 
 1. Upgrade their installations to the latest version
 2. Rotate the `SECRET_KEY` value
@@ -1660,7 +1660,7 @@ All CTFd administrators are recommended to take the following steps:
 
 **Security**
 
-- This release includes a fix for a vulnerability allowing an arbitrary user to take over other accounts given their username and a CTFd instance with emails enabled
+- This release includes a fix for a vulnerability allowing an arbitrary user to take over other accounts given their username and a XPLOITX instance with emails enabled
 
 **General**
 
@@ -1685,7 +1685,7 @@ All CTFd administrators are recommended to take the following steps:
 
 ## Notice
 
-2.2.0 focuses on updating the front end of CTFd to use more modern programming practices and changes some aspects of core CTFd design. If your current installation is using a custom theme or custom plugin with **_any_** kind of JavaScript, it is likely that you will need to upgrade that theme/plugin to be useable with v2.2.0.
+2.2.0 focuses on updating the front end of XPLOITX to use more modern programming practices and changes some aspects of core XPLOITX design. If your current installation is using a custom theme or custom plugin with **_any_** kind of JavaScript, it is likely that you will need to upgrade that theme/plugin to be useable with v2.2.0.
 
 **General**
 
@@ -1725,11 +1725,11 @@ All CTFd administrators are recommended to take the following steps:
   - Static theme assets are also given a `d` GET parameter that changes per server start. Used to bust browser caches.
 - Use `defer` for script tags to not block page rendering
 - Only show the MajorLeagueCyber button if configured in configuration
-- The admin panel now links to https://help.ctfd.io/ in the top right
+- The admin panel now links to https://help.xploitxctf.me/ in the top right
 - Create an `ezToast()` function to use [Bootstrap's toasts](https://getbootstrap.com/docs/4.3/components/toasts/)
 - The user-facing navbar now features icons
 - Awards shown on a user's profile can now have award icons
-- The default MarkdownIt render created by CTFd will now open links in new tabs
+- The default MarkdownIt render created by XPLOITX will now open links in new tabs
 - Country flags can now be shown on the user pages
 
 **Deployment**
@@ -1744,11 +1744,11 @@ All CTFd administrators are recommended to take the following steps:
 
 **Miscellaneous**
 
-- `CTFd.utils.email.sendmail()` now allows the caller to specify subject as an argument
-  - The subject allows for injecting custom variable via the new `CTFd.utils.formatters.safe_format()` function
+- `XPLOITX.utils.email.sendmail()` now allows the caller to specify subject as an argument
+  - The subject allows for injecting custom variable via the new `XPLOITX.utils.formatters.safe_format()` function
 - Admin user information is now error checked during setup
 - Added yarn to the toolchain and the yarn dev, yarn build, yarn verify, and yarn clean scripts
-- Prevent old CTFd imports from being imported
+- Prevent old XPLOITX imports from being imported
 
 # 2.1.5 / 2019-10-2
 
@@ -1809,7 +1809,7 @@ All CTFd administrators are recommended to take the following steps:
 - Cache `get_place` code for users and teams.
 - Install `Flask-DebugToolbar` in development
 - Cache the `/scoreboard` page to avoid having to rebuild the response so often
-- Make unprivileged `ctfd` user usable for mysql connection in docker-compose by having the db image create the database instead of CTFd
+- Make unprivileged `xploitx` user usable for mysql connection in docker-compose by having the db image create the database instead of XPLOITX
 - Fix bug causing apache2 + mod_wsgi deployments to break
 
 **API**
@@ -1842,8 +1842,8 @@ All CTFd administrators are recommended to take the following steps:
 **Tests**
 
 - More linting and autoformatting rules
-  - Format Javascript and CSS files with `prettier`: `prettier --write 'CTFd/themes/**/*'`
-  - Format Python with `black`: `black CTFd` and `black tests`
+  - Format Javascript and CSS files with `prettier`: `prettier --write 'XPLOITX/themes/**/*'`
+  - Format Python with `black`: `black XPLOITX` and `black tests`
   - `make lint` and thus Travis now include the above commands as lint checks
 - Travis now uses xenial instead of trusty.
 
@@ -1919,7 +1919,7 @@ All CTFd administrators are recommended to take the following steps:
   - make test: test the code base
   - make serve: create a debug application server
   - make shell: create a Python shell with the application preloaded
-- Started work on a Sphinx documentation site available at [https://docs.ctfd.io](https://docs.ctfd.io)
+- Started work on a Sphinx documentation site available at [https://xploitxctf.me)
 
 **Dependencies**
 
@@ -1943,7 +1943,7 @@ All CTFd administrators are recommended to take the following steps:
 
 **Plugins**
 
-- `CTFd.utils.security.passwords` deprecated and now available at `CTFd.utils.crypto`
+- `XPLOITX.utils.security.passwords` deprecated and now available at `XPLOITX.utils.crypto`
 - Built-in challenge plugins now linkify challenge text properly
 - Challenge type plugins do not have to append `script_root` to file downloads anymore as that will now be managed by the API
 - Awards are now polymorphic and subtables can be created for them
@@ -1956,7 +1956,7 @@ All CTFd administrators are recommended to take the following steps:
 - Added `howler.js` to play notification sounds
 - Vendored/duplicated files which were shared between the `admin` and `core` themes have been de-duped
   - The files used in the `core` theme should now be considered free to use by other themes
-- CTF start and end times are now injected into `base.html` and available in the `CTFd.js` object
+- CTF start and end times are now injected into `base.html` and available in the `XPLOITX.js` object
 - Register page now properly says "User Name" instead of "Team Name" since only users can see the Register page
 - Users and Teams pages now use a public and private page.
   - user.html -> users/public.html and users/private.html
@@ -1968,7 +1968,7 @@ All CTFd administrators are recommended to take the following steps:
 - Exports will now properly export JSON for all JSON columns
   - In some configurations the column would be exported as a string.
   - Legacy string columns will still be imported properly.
-- Exports from old 2.x CTFd versions should upgrade and be installed properly
+- Exports from old 2.x XPLOITX versions should upgrade and be installed properly
   - Any failure to do so should be considered a bug
 
 **Deployment**
@@ -1976,7 +1976,7 @@ All CTFd administrators are recommended to take the following steps:
 - User is no longer `root` in Docker image
   - Errors in writing log files will now fail silently as we expect a future rewrite
   - Logs will now also go to stdout
-- Update Dockerfile to create and chown/chmod the folders used by `docker-compose` to store files/logs (`/var/log/CTFd`, `/var/uploads`)
+- Update Dockerfile to create and chown/chmod the folders used by `docker-compose` to store files/logs (`/var/log/XPLOITX`, `/var/uploads`)
   - This allows the container to write to the folder despite it being a volume mounted from the host
 - Default worker changed back to `gevent`
 - Removed Flask-SocketIO dependency
@@ -2037,7 +2037,7 @@ All CTFd administrators are recommended to take the following steps:
 **Exports**
 
 - Exports are now saved on disk with `tempfile.NamedTemporaryFile()` instead of memory during creation
-- After importing an export, CTFd will now recreate all tables it expects to be available. This resolves an issue where tables created by plugins would be missing after an import.
+- After importing an export, XPLOITX will now recreate all tables it expects to be available. This resolves an issue where tables created by plugins would be missing after an import.
 
 # 2.0.4 / 2019-01-30
 
@@ -2077,7 +2077,7 @@ This release resolves a security issue that allowed malicious users to hijack ad
 The implemented fix is to require the new `CSRF-Token` header on state-changing requests with a Content-Type of application/json.
 The same nonce used for standard POST requests is re-used for the `CSRF-Token` header.
 
-Because of the necessary changes to the API, the previously used call to `fetch()` in themes should now be replaced with `CTFd.fetch()`.
+Because of the necessary changes to the API, the previously used call to `fetch()` in themes should now be replaced with `XPLOITX.fetch()`.
 
 **Security**
 
@@ -2093,12 +2093,12 @@ Because of the necessary changes to the API, the previously used call to `fetch(
 **Themes**
 
 - Remove explicit usage of `script_root` in public JS.
-  - In custom themes, use the `CTFd.fetch()` function (defined in `CTFd.js`) and properly register the url root and CSRF nonce in `base.html` as shown below:
+  - In custom themes, use the `XPLOITX.fetch()` function (defined in `XPLOITX.js`) and properly register the url root and CSRF nonce in `base.html` as shown below:
   ```javascript
   var script_root = "{{ request.script_root }}";
   var csrf_nonce = "{{ nonce }}";
-  CTFd.options.urlRoot = script_root;
-  CTFd.options.csrfNonce = csrf_nonce;
+  XPLOITX.options.urlRoot = script_root;
+  XPLOITX.options.csrfNonce = csrf_nonce;
   ```
 - Reduce required amount of parameters required for static theme files.
   - i.e. `url_for('views.themes')` no longer requires the themes parameter. It now defaults to the currently in-use theme.
@@ -2112,7 +2112,7 @@ Because of the necessary changes to the API, the previously used call to `fetch(
 - Show notification titles and allow for deleting notifications
   - Update notification UI in admin panel to be similar to the public-facing UI
 - Fix subdirectory deployments in a generic manner by modifying `request.path` to combine both `request.script_root` and `request.path`.
-  - Also create a request preprocessor to redirect users into the true CTFd app when deploying on a subdirectory.
+  - Also create a request preprocessor to redirect users into the true XPLOITX app when deploying on a subdirectory.
   - Redirect to `request.full_path` instead of just `request.path`.
 - Fix `TestingConfig.SAFE_MODE` not being reset between tests.
 - Disable `value` input in dynamic challenge update field since we calculate it on the user's behalf.
@@ -2174,22 +2174,22 @@ If you are upgrading from a version prior to 2.0.0 please read the 2.0.0 change 
 
 2.0.0 is a _significant_, backwards-incompaitble release.
 
-Many unofficial plugins will not be supported in CTFd 2.0.0. If you're having trouble updating your plugins
-please join [the CTFd Slack](https://slack.ctfd.io/) for help and discussion.
+Many unofficial plugins will not be supported in XPLOITX 2.0.0. If you're having trouble updating your plugins
+please join [the XPLOITX Slack](https://slack.xploitxctf.me/) for help and discussion.
 
 If you are upgrading from a prior version be sure to make backups and have a reversion plan before upgrading.
 
 - If upgrading from 1.2.0 please make use of the `migrations/1_2_0_upgrade_2_0_0.py` script as follows:
   1. Make all necessary backups. Backup the database, uploads folder, and source code directory.
   2. Upgrade the source code directory (i.e. `git pull`) but do not run any updated code yet.
-  3. Set the `DATABASE_URL` in `CTFd/config.py` to point to your existing CTFd database.
-  4. Run the upgrade script from the CTFd root folder i.e. `python migrations/1_2_0_upgrade_2_0_0.py`.
+  3. Set the `DATABASE_URL` in `XPLOITX/config.py` to point to your existing XPLOITX database.
+  4. Run the upgrade script from the XPLOITX root folder i.e. `python migrations/1_2_0_upgrade_2_0_0.py`.
      - This migration script will attempt to migrate data inside the database to 2.0.0 but it cannot account for every situation.
      - Examples of situations where you may need to manually migrate data:
        - Tables/columns created by plugins
        - Tables/columns created by forks
        - Using databases which are not officially supported (e.g. sqlite, postgres)
-  5. Setup the rest of CTFd (i.e. config.py), migrate/update any plugins, and run normally.
+  5. Setup the rest of XPLOITX (i.e. config.py), migrate/update any plugins, and run normally.
 - If upgrading from a version before 1.2.0, please upgrade to 1.2.0 and then continue with the steps above.
 
 **General**
@@ -2199,7 +2199,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
   - Use Team Mode if you want users to create and join teams to play together.
 - Integration with MajorLeagueCyber (MLC). (https://majorleaguecyber.org)
   - Organizers can register their event with MLC and will receive OAuth Client ID & Client Secret.
-  - Organizers can set those OAuth credentials in CTFd to allow users and teams to automatically register in a CTF.
+  - Organizers can set those OAuth credentials in XPLOITX to allow users and teams to automatically register in a CTF.
 - Data is now provided to the front-end via the REST API. (#551)
   - Javascript uses `fetch()` to consume the REST API.
 - Dynamic Challenges are built in.
@@ -2234,7 +2234,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
   - Javascript uses `fetch()` to consume the REST API.
 - The admin theme is no longer considered seperated from the core theme and should always be together.
 - Themes now use `url_for()` to generate URLs instead of hardcoding.
-- socket.io (via long-polling) is used to connect to CTFd to receive notifications.
+- socket.io (via long-polling) is used to connect to XPLOITX to receive notifications.
 - `ctf_name()` renamed to `get_ctf_name()` in themes.
 - `ctf_logo()` renamed to `get_ctf_logo()` in themes.
 - `ctf_theme()` renamed to `get_ctf_theme()` in themes.
@@ -2251,7 +2251,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 - Marshmallow (https://marshmallow.readthedocs.io) is now used by the REST API to validate and serialize/deserialize API data.
   - Marshmallow schemas and views are used to restrict SQLAlchemy columns to user roles.
 - The REST API features swagger support but this requires more utilization internally.
-- Errors can now be provided between routes and decoraters through message flashing. (CTFd.utils.helpers; get_errors, get_infos, info_for, error_for)
+- Errors can now be provided between routes and decoraters through message flashing. (XPLOITX.utils.helpers; get_errors, get_infos, info_for, error_for)
 - Email registration regex relaxed. (#693)
 - Many functions have moved and now have dedicated utils packages for their category.
 - Create `SAFE_MODE` configuration to disable loading of plugins.
@@ -2265,7 +2265,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 - The `/chals` endpoint no longer lists the details of challenges.
   - The `/chals/:id` endpoint is now used to load challenge information before display.
 - Admins can now see what users have solved a given challenge from the admin panel.
-- Fixed issue with imports extracting files outside of the CTFd directory.
+- Fixed issue with imports extracting files outside of the XPLOITX directory.
 - Added import zipfile validation and optional size restriction.
 - The ctftime, authentication, and admin restrictions have been converted to decorators to improve code reuse.
   - 403 is now a more common status code. Previously it only indicated CSRF failure, now it can indicate login failure
@@ -2321,7 +2321,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
   - Plugin requirements are installed on image build.
   - Switched from the default gunicorn synchronous worker to gevent
 - Fixed an issue where ties would be broken incorrectly if there are challenges that are worth 0 points. (#577)
-- Fixed update checks not happening on CTFd start. (#595)
+- Fixed update checks not happening on XPLOITX start. (#595)
 - Removed the static_html handler to access raw HTML files. (#561)
   - Pages is now the only supported means of accessing/creating a page.
 - Removed uwsgi specific configuration files.
@@ -2373,7 +2373,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 
 - The original theme has been replaced by the core theme. The core theme is written in Bootstrap v4.0.0-beta.2 and significantly reduces the amount of custom styles/classes used.
 - Challenges can now be previewed from the admin panel.
-- The modals to modify files, flags, tags, and hints are no longer controlled by Challenge Type Plugins and are defined in CTFd itself.
+- The modals to modify files, flags, tags, and hints are no longer controlled by Challenge Type Plugins and are defined in XPLOITX itself.
 - The admin graphs and admin statistics pages have been combined.
 - Percentage solved for challenges has been moved to the new statistics page.
 - The scoregraph on the scoreboard has been cleaned up to better fit the page width.
@@ -2402,7 +2402,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 
 - CTFs can now be paused to prevent solves.
 - A new authed_only decorator is available to restrict pages to logged-in users.
-- CTFd will now check for updates against `versioning.ctfd.io`. Admins will see in the admin panel that CTFd can be updated.
+- XPLOITX will now check for updates against `versioning.xploitxctf.me`. Admins will see in the admin panel that XPLOITX can be updated.
 - A ratelimit function has been implemented. Authentication and email related functions are now ratelimited.
 - Code coverage from codecov.
 - Admins can now see the reason why an email to a team failed to send.
@@ -2418,15 +2418,15 @@ If you are upgrading from a prior version be sure to make backups and have a rev
   - Challenge Type plugins should implement the create, read, update, delete, attempt, solve, and fail static methods.
   - Challenge Type plugins now use strings for both their IDs and names.
   - Challenge Type plugins now contain references to their related modal template files.
-- Plugins can now register directories and files to be served by CTFd
-  - `CTFd.plugins.register_plugin_assets_directory` registers a directory to be served
-  - `CTFd.plugins.register_plugin_asset` registers a file to be served
+- Plugins can now register directories and files to be served by XPLOITX
+  - `XPLOITX.plugins.register_plugin_assets_directory` registers a directory to be served
+  - `XPLOITX.plugins.register_plugin_asset` registers a file to be served
 - Plugins can now add to the admin and user menu/nav bars
-  - Plugins can now add to the admin menu bar with `CTFd.plugins. register_admin_plugin_menu_bar`
-  - Plugins can now add to the user menu bar with `CTFd.plugins. register_user_page_menu_bar`
+  - Plugins can now add to the admin menu bar with `XPLOITX.plugins. register_admin_plugin_menu_bar`
+  - Plugins can now add to the user menu bar with `XPLOITX.plugins. register_user_page_menu_bar`
 - Plugins should now use `config.json` to define plugin attributes in lieu of config.html. Backwards compatibility has been maintained. With `config.json`, plugins can now control where the user is linked to instead of being directed to config.html.
 - The challenge type and key type columns are now strings.
-- Some utils functions now have `CTFd.plugins` wrappers.
+- Some utils functions now have `XPLOITX.plugins` wrappers.
 - There is now a `/team` endpoint which takes the user to their own public profile.
 - Mail server username and passwords are no longer rendered in the Admin Config panel.
 - Users can now see their own user graphs when scores are hidden.
@@ -2442,7 +2442,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 - Plugins can register global CSS files with `utils.register_plugin_stylesheet()`
 - Challenge type plugins can now control the response to a user's input
 - Vagrantfile!
-- Containers functionality has been moved into a [plugin](https://github.com/CTFd/CTFd-Docker)
+- Containers functionality has been moved into a [plugin](https://github.com/XPLOITX/XPLOITX-Docker)
 - Hide solves from the JSON endpoint when hiding scores.
 - The `utils.get_config()` function now checks for lower case and upper case values specified in `config.py`
 - Pages are now cached so that we don't hit the database every time we need to load a page.
@@ -2474,7 +2474,7 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 - Themes now have a dedicated themes folder
 - Graphs are now transparent so that themes can style the background
 - Tags are now inserted into the classes of challenge buttons on the default theme
-- There is now an `override_template()` function allowing plugins to replace the content of any template loaded by CTFd
+- There is now an `override_template()` function allowing plugins to replace the content of any template loaded by XPLOITX
 - Changes to the email confirmation flow and making confirmation email resending user controlled.
 
 # 1.0.2 / 2017-04-29
@@ -2482,20 +2482,20 @@ If you are upgrading from a prior version be sure to make backups and have a rev
 - Challenges can now have max attempts set on a per challenge level
 - Setup now automatically logs you in as an admin. Don't leave your CTFs unconfigured!
 - Tests are now executed by TravisCI! Help out by adding tests for functionality!
-- CTFd now has it's own Github organization!
-- From a plugin you can replace most of the utils functions used by CTFd. This allows plugins to replace even more functionality within CTFd
-- CTFd now has a concept of Hints!
+- XPLOITX now has it's own Github organization!
+- From a plugin you can replace most of the utils functions used by XPLOITX. This allows plugins to replace even more functionality within XPLOITX
+- XPLOITX now has a concept of Hints!
 - You can now customize the challenge editting modals in the admin panel
-- There are now links to social media pages where you can follow CTFd to track updates.
-- CTFd now has the ability to export and import data. This lets you save your CTFs as zip files and redeploy them again and again.
+- There are now links to social media pages where you can follow XPLOITX to track updates.
+- XPLOITX now has the ability to export and import data. This lets you save your CTFs as zip files and redeploy them again and again.
 
 # 1.0.1 / 2017-03-08
 
 - Challenge types
-  - This means CTFd now supports multiple kinds of challenges.
+  - This means XPLOITX now supports multiple kinds of challenges.
   - Challenges are now modifiable with a plugin.
 - Solve types
-  - This means CTFd now supports multiple kinds of flags/keys.
+  - This means XPLOITX now supports multiple kinds of flags/keys.
   - The flag/key logic is now modifiable with a plugin.
 - Plugins are now allowed a configuration page
 - The formerly massive admin.py is separated out into easier to work on chunks

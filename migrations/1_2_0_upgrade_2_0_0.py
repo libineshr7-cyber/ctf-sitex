@@ -6,8 +6,8 @@ import sys
 import dataset
 from sqlalchemy_utils import drop_database
 
-from CTFd import config, create_app
-from CTFd.utils import string_types
+from CTFplatform import config, create_app
+from CTFplatform.utils import string_types
 
 # This is important to allow access to the CTFd application factory
 sys.path.append(os.getcwd())

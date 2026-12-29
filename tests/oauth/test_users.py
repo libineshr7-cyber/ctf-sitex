@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from CTFd.models import Users
-from CTFd.utils import set_config
+from CTFplatform.models import Users
+from CTFplatform.utils import set_config
 from tests.helpers import create_ctfd, destroy_ctfd, login_with_mlc, register_user
 
 

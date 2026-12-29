@@ -1,5 +1,5 @@
 ---
-name: CTFd SQLite CI
+name: XPLOITX SQLite CI
 
 on:
   push:

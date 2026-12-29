@@ -1,4 +1,4 @@
-from CTFd.models import ModuleAudienceAccess, Modules
+from CTFplatform.models import ModuleAudienceAccess, Modules
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.cache import clear_challenges
-from CTFd.models import Awards, Unlocks
+from CTFplatform.cache import clear_challenges
+from CTFplatform.models import Awards, Unlocks
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

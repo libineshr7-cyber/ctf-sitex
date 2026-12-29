@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 import zipfile
 
-from CTFd.plugins import (
+from CTFplatform.plugins import (
     bypass_csrf_protection,
     get_admin_plugin_menu_bar,
     get_user_page_menu_bar,
@@ -16,7 +16,7 @@ from CTFd.plugins import (
     register_plugin_script,
     register_user_page_menu_bar,
 )
-from CTFd.utils.exports import export_ctf, import_ctf
+from CTFplatform.utils.exports import export_ctf, import_ctf
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,
@@ -222,7 +222,7 @@ def test_challenges_model_access_plugin_class():
     app = create_ctfd()
 
     with app.app_context():
-        from CTFd.plugins.challenges import get_chal_class
+        from CTFplatform.plugins.challenges import get_chal_class
 
         chal = gen_challenge(app.db)
         assert chal.plugin_class == get_chal_class("standard")

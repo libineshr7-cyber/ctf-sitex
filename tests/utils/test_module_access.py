@@ -1,4 +1,4 @@
-from CTFd.models import SolutionFiles
+from CTFplatform.models import SolutionFiles
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

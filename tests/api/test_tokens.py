@@ -2,9 +2,9 @@ import datetime
 import os
 from io import BytesIO
 
-from CTFd.exceptions import UserNotFoundException, UserTokenExpiredException
-from CTFd.models import Files, Tokens, Users
-from CTFd.utils.security.auth import generate_user_token, lookup_user_token
+from CTFplatform.exceptions import UserNotFoundException, UserTokenExpiredException
+from CTFplatform.models import Files, Tokens, Users
+from CTFplatform.utils.security.auth import generate_user_token, lookup_user_token
 from tests.helpers import create_ctfd, destroy_ctfd, gen_token, gen_user
 
 

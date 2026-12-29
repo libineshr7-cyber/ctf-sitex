@@ -14,11 +14,11 @@ from sqlalchemy.engine.url import make_url
 from sqlalchemy_utils import drop_database
 from werkzeug.datastructures import Headers
 
-from CTFd import create_app
-from CTFd.cache import cache, clear_challenges, clear_ratings, clear_standings
-from CTFd.config import TestingConfig
-from CTFd.constants.themes import DEFAULT_THEME
-from CTFd.models import (
+from CTFplatform import create_app
+from CTFplatform.cache import cache, clear_challenges, clear_ratings, clear_standings
+from CTFplatform.config import TestingConfig
+from CTFplatform.constants.themes import DEFAULT_THEME
+from CTFplatform.models import (
     AudienceMembers,
     Audiences,
     Awards,
@@ -52,7 +52,7 @@ from CTFd.models import (
     UserComments,
     Users,
 )
-from CTFd.utils import set_config
+from CTFplatform.utils import set_config
 from tests.constants.time import FreezeTimes
 
 text_type = str
@@ -127,7 +127,7 @@ class ctftime:
 
 
 def create_ctfd(
-    ctf_name="CTFd",
+    ctf_name="CTFplatform",
     ctf_description="CTF description",
     name="admin",
     email="admin@examplectf.com",
@@ -172,7 +172,7 @@ def create_ctfd(
 
 def setup_ctfd(
     app,
-    ctf_name="CTFd",
+    ctf_name="CTFplatform",
     ctf_description="CTF description",
     name="admin",
     email="admin@examplectf.com",

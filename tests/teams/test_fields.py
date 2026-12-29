@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.models import TeamFieldEntries, Teams, Users
+from CTFplatform.models import TeamFieldEntries, Teams, Users
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

@@ -1,6 +1,6 @@
 import random
 
-from CTFd.models import (
+from CTFplatform.models import (
     Awards,
     Challenges,
     Fails,

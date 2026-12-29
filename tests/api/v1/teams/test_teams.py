@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.models import Teams, Users, db
-from CTFd.utils.crypto import verify_password
+from CTFplatform.models import Teams, Users, db
+from CTFplatform.utils.crypto import verify_password
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

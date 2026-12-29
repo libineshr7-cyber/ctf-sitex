@@ -1,9 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from CTFd.utils import get_config
-from CTFd.utils.security.csrf import generate_nonce
-from CTFd.utils.security.signing import serialize
+from CTFplatform.utils import get_config
+from CTFplatform.utils.security.csrf import generate_nonce
+from CTFplatform.utils.security.signing import serialize
 from tests.helpers import create_ctfd, destroy_ctfd, login_as_user, register_user
 
 

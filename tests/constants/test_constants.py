@@ -1,4 +1,4 @@
-from CTFd.constants import JinjaEnum, JSEnum, RawEnum
+from CTFplatform.constants import JinjaEnum, JSEnum, RawEnum
 from tests.helpers import create_ctfd, destroy_ctfd
 
 
@@ -26,7 +26,7 @@ def test_RawEnum():
 def test_JSEnum():
     import json
 
-    from CTFd.constants import JS_ENUMS  # noqa: I001
+    from CTFplatform.constants import JS_ENUMS  # noqa: I001
 
     @JSEnum
     class Colors(str, RawEnum):

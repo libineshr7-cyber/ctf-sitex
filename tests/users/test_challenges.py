@@ -7,9 +7,9 @@ import pytest
 from freezegun import freeze_time
 from redis.exceptions import ConnectionError
 
-from CTFd.config import TestingConfig
-from CTFd.models import Challenges, Fails, Ratelimiteds, Solves
-from CTFd.utils import set_config, text_type
+from CTFplatform.config import TestingConfig
+from CTFplatform.models import Challenges, Fails, Ratelimiteds, Solves
+from CTFplatform.utils import set_config, text_type
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,

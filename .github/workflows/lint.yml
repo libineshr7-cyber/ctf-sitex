@@ -21,12 +21,12 @@ jobs:
           node-version-file: .node-version
           cache: yarn
           cache-dependency-path: |
-            CTFd/themes/admin/yarn.lock
-            CTFd/themes/core/yarn.lock
+            CTFplatform/themes/admin/yarn.lock
+            CTFplatform/themes/core/yarn.lock
       - name: Install dependencies
         run: |
-            sudo yarn --cwd CTFd/themes/admin install --non-interactive
-            sudo yarn --cwd CTFd/themes/core install --non-interactive
+            sudo yarn --cwd CTFplatform/themes/admin install --non-interactive
+            sudo yarn --cwd CTFplatform/themes/core install --non-interactive
 
       - name: Lint
         run: uv run make lint
@@ -49,7 +49,7 @@ jobs:
       - name: Check translations are compiled
         run: |
           uv run make translations-compile
-          git diff --exit-code CTFd/translations/ || (echo "Translations need to be recompiled" && exit 1)
+          git diff --exit-code CTFplatform/translations/ || (echo "Translations need to be recompiled" && exit 1)
 
       - name: Check requirements.txt is up to date
         run: |

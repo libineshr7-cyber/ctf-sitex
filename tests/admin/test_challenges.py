@@ -1,7 +1,7 @@
 import datetime
 
-from CTFd.models import Challenges
-from CTFd.utils import set_config
+from CTFplatform.models import Challenges
+from CTFplatform.utils import set_config
 from tests.helpers import (
     create_ctfd,
     destroy_ctfd,
