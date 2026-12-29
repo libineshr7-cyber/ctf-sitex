@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container">
+      <div class="section-tag mb-2">
+        <span class="pulse-dot"></span> [ ACCESS CONTROL // AUTHENTICATION ]
+      </div>
+      <h1>
+        {% trans %}Login{% endtrans %}
+      </h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 offset-md-2 col-lg-6 offset-lg-3">
+        <div class="hud-panel">
+          {% include "components/errors.html" %}
+
+          {% if integrations.mlc() %}
+            <a class="btn btn-secondary btn-lg btn-block w-100 mb-3" href="{{ url_for('auth.oauth_login') }}">
+              <i class="fas fa-shield-alt me-2"></i> Login with Major League Cyber
+            </a>
+            <hr class="border-secondary my-3">
+          {% endif %}
+
+          {% with form = Forms.auth.LoginForm() %}
+            <form method="post" accept-charset="utf-8">
+              <div class="mb-3">
+                <b>
+                  {{ form.name.label(class="form-label") }}
+                  <span class="text-green">*</span>
+                </b>
+                {{ form.name(class="form-control", value=name, autocomplete="username email", placeholder="OPERATIVE USERNAME OR EMAIL") }}
+              </div>
+
+              <div class="mb-3">
+                <b>
+                  {{ form.password.label(class="form-label") }}
+                  <span class="text-green">*</span>
+                </b>
+                {{ form.password(class="form-control", value=password, autocomplete="current-password", placeholder="OPERATIVE CIPHER KEY") }}
+              </div>
+
+              <div class="row pt-3 align-items-center">
+                <div class="col-6 col-md-7">
+                  <a class="align-middle text-muted font-monospace small" href="{{ url_for('auth.reset_password') }}">
+                    <i class="fas fa-key me-1"></i> {% trans %}Forgot your password?{% endtrans %}
+                  </a>
+                </div>
+
+                <div class="col-6 col-md-5">
+                  {{ form.submit(class="btn btn-primary w-100") }}
+                </div>
+              </div>
+
+              {{ form.nonce() }}
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

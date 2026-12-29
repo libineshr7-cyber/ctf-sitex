@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container">
+      <div class="section-tag mb-2">
+        <span class="pulse-dot"></span> [ UNIT ENROLLMENT // JOIN SQUAD ]
+      </div>
+      <h1>{% trans %}Join Team{% endtrans %}</h1>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8 col-lg-6 offset-md-2 offset-lg-3">
+        <div class="hud-panel">
+          {% include "components/errors.html" %}
+
+          {% with form = Forms.teams.TeamJoinForm() %}
+            <form method="POST">
+              <div class="mb-3">
+                <b>{{ form.name.label(class="form-label") }}</b>
+                {{ form.name(class="form-control", placeholder="TEAM CALLSIGN / NAME") }}
+              </div>
+
+              <div class="mb-3">
+                <b>{{ form.password.label(class="form-label") }}</b>
+                {{ form.password(class="form-control", placeholder="TEAM ACCESS CIPHER") }}
+              </div>
+
+              <div class="row pt-3 align-items-center">
+                <div class="col-md-6 mb-2 mb-md-0">
+                  <a href="{{ url_for('teams.new_team') }}" class="text-muted font-monospace small">
+                    <i class="fas fa-plus me-1 text-green"></i> Need to create a team?
+                  </a>
+                </div>
+                <div class="col-md-6">
+                  {{ form.submit(class="btn btn-primary w-100") }}
+                </div>
+              </div>
+              {{ form.nonce() }}
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

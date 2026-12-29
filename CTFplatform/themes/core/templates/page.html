@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if request.path == '/' or request.path == url_for('views.static_html', route='index') or title == Configs.ctf_name or not request.path %}
+    <!-- XPLOITX CYBER HERO SECTION -->
+    <div class="container hero-section">
+      <div class="mb-3">
+        <span class="section-tag">
+          <span class="pulse-dot"></span> [ CYBERSECURITY OPERATIONS MATRIX ]
+        </span>
+      </div>
+
+      <h1 class="hero-main-title">
+        {{ Configs.ctf_name }}
+      </h1>
+
+      <div class="hero-subtitle-format">
+        ENTER THE DIGITAL BATTLEFIELD
+      </div>
+
+      <div class="hero-tagline">
+        &ldquo;24 hours. Multi-domain combat. Real-time warfare.&rdquo;
+      </div>
+
+      <div class="hero-meta-bar">
+        <div class="meta-item">
+          <i class="fas fa-flag"></i>
+          <span>CAPTURE THE FLAG</span>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-microchip"></i>
+          <span>MULTI-DOMAIN EXPLOITATION</span>
+        </div>
+        <div class="meta-item">
+          <i class="fas fa-users"></i>
+          <span>MODE: {{ Configs.user_mode | upper }}</span>
+        </div>
+      </div>
+
+      <!-- LIVE CTF COUNTDOWN HUD -->
+      <div class="countdown-section" id="ctf-countdown">
+        <div class="countdown-wrapper hud-panel">
+          <div class="countdown-heading" id="cd-status-text">
+            <i class="fas fa-satellite-dish me-1"></i> MISSION STATUS
+          </div>
+          <div class="countdown-grid">
+            <div class="countdown-box">
+              <span class="countdown-val" id="cd-days">00</span>
+              <span class="countdown-label">DAYS</span>
+            </div>
+            <div class="countdown-divider">:</div>
+            <div class="countdown-box">
+              <span class="countdown-val" id="cd-hours">00</span>
+              <span class="countdown-label">HOURS</span>
+            </div>
+            <div class="countdown-divider">:</div>
+            <div class="countdown-box">
+              <span class="countdown-val" id="cd-minutes">00</span>
+              <span class="countdown-label">MINUTES</span>
+            </div>
+            <div class="countdown-divider">:</div>
+            <div class="countdown-box">
+              <span class="countdown-val" id="cd-seconds">00</span>
+              <span class="countdown-label">SECONDS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTION BUTTONS -->
+      <div class="hero-actions">
+        <a href="{{ url_for('challenges.listing') }}" class="btn btn-primary">
+          <i class="fas fa-crosshairs me-1"></i> [ CHALLENGES MATRIX ]
+        </a>
+        <a href="{{ url_for('scoreboard.listing') }}" class="btn btn-secondary">
+          <i class="fas fa-trophy me-1"></i> [ SCOREBOARD ]
+        </a>
+        {% if not authed() %}
+          {% if registration_visible() %}
+            <a href="{{ url_for('auth.register') }}" class="btn btn-success">
+              <i class="fas fa-user-plus me-1"></i> [ REGISTER ]
+            </a>
+          {% endif %}
+          <a href="{{ url_for('auth.login') }}" class="btn btn-dark">
+            <i class="fas fa-terminal me-1"></i> [ OPERATIVE LOGIN ]
+          </a>
+        {% else %}
+          {% if Configs.user_mode == "teams" %}
+            <a href="{{ url_for('teams.private') }}" class="btn btn-dark">
+              <i class="fas fa-users me-1"></i> [ TEAM DOSSIER ]
+            </a>
+          {% else %}
+            <a href="{{ url_for('users.private') }}" class="btn btn-dark">
+              <i class="fas fa-user-circle me-1"></i> [ OPERATIVE PROFILE ]
+            </a>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      <!-- TACTICAL DOMAIN CARDS -->
+      <div class="mission-grid">
+        <div class="hud-panel stat-card">
+          <div class="stat-number text-green"><i class="fas fa-code"></i></div>
+          <div class="stat-info text-start">
+            <h4>WEB & EXPLOITATION</h4>
+            <p>Application vulnerabilities, injections & bypasses</p>
+          </div>
+        </div>
+
+        <div class="hud-panel stat-card" style="border-left: 3px solid var(--incursion-purple);">
+          <div class="stat-number text-purple"><i class="fas fa-bug"></i></div>
+          <div class="stat-info text-start">
+            <h4>REVERSE & PWN</h4>
+            <p>Binary analysis, disassembly & memory exploitation</p>
+          </div>
+        </div>
+
+        <div class="hud-panel stat-card" style="border-left: 3px solid var(--doom-gold);">
+          <div class="stat-number text-gold"><i class="fas fa-key"></i></div>
+          <div class="stat-info text-start">
+            <h4>CRYPTO & FORENSICS</h4>
+            <p>Cipher cryptanalysis, memory dumps & packet analysis</p>
+          </div>
+        </div>
+      </div>
+
+      {% if content %}
+        <div class="hud-panel mt-4 text-start">
+          {{ content | safe }}
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="container my-4">
+      <div class="hud-panel">
+        {{ content | safe }}
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}

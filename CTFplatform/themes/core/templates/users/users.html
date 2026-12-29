@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="jumbotron">
+    <div class="container">
+      <div class="section-tag mb-2">
+        <span class="pulse-dot"></span> [ FIELD OPERATIVES // REGISTRY ]
+      </div>
+      <h1>{% trans %}Users{% endtrans %}</h1>
+      <p class="text-muted font-monospace small">
+        Verified cybersecurity operatives and intelligence personnel.
+      </p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="hud-panel mb-4 p-3">
+          {% if q and field %}
+            <h5 class="text-green text-center font-monospace">
+              {% trans %}Searching for users with <strong>{{ field }}</strong> matching <strong>{{ q }}</strong>{% endtrans %}
+            </h5>
+            <h6 class="text-muted text-center pb-2 font-monospace small">
+              {% trans page=users.page, total=users.total %}Page {{ page }} of {{ total }} results{% endtrans %}
+            </h6>
+          {% endif %}
+
+          {% with form = Forms.users.PublicUserSearchForm(field=field, q=q) %}
+            <form method="GET" class="row g-2 justify-content-around align-items-center">
+              <div class="col-md-3">
+                {{ form.field(class="form-select w-100") }}
+              </div>
+              <div class="col-md-7">
+                {{ form.q(class="form-control w-100", placeholder="Search for callsigns or affiliations...") }}
+              </div>
+              <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="fas fa-search me-1" aria-hidden="true"></i> [ SEARCH ]
+                </button>
+              </div>
+            </form>
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="hud-panel p-0 overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+              <thead>
+              <tr>
+                <th class="text-start ps-4">{% trans %}User{% endtrans %}</th>
+                <th>{% trans %}Website{% endtrans %}</th>
+                <th class="d-none d-md-table-cell">{% trans %}Affiliation{% endtrans %}</th>
+                <th class="d-none d-md-table-cell pe-4">{% trans %}Country{% endtrans %}</th>
+              </tr>
+              </thead>
+              <tbody>
+              {% for user in users.items %}
+                <tr>
+                  <td class="ps-4">
+                    {% if scores_visible() %}
+                      <a href="{{ url_for('users.public', user_id=user.id) }}" class="fw-bold">
+                        {{ user.name | truncate(50) }}
+                      </a>
+                    {% else %}
+                      <span class="fw-bold">
+                        {{ user.name | truncate(50) }}
+                      </span>
+                    {% endif %}
+
+                    {% if user.bracket_id %}
+                      <span class="badge bg-secondary ms-2 font-monospace">{{ user.bracket.name }}</span>
+                    {% endif %}
+
+                    {% if user.oauth_id %}
+                      <a href="https://majorleaguecyber.org/u/{{ user.name }}">
+                        <span class="badge bg-primary ms-2 font-monospace">Official</span>
+                      </a>
+                    {% endif %}
+                  </td>
+                  <td style="width: 50px;">
+                    {% if user.website and (user.website.startswith('http://') or user.website.startswith('https://')) %}
+                      <a href="{{ user.website }}" target="_blank" rel="noopener" class="text-green">
+                        <i
+                            class="fas fa-external-link-alt"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="top"
+                            title="{{ user.website }}"
+                        ></i>
+                      </a>
+                    {% endif %}
+                  </td>
+                  <td class="d-none d-md-table-cell">
+                    {% if user.affiliation %}
+                      {% if user.affiliation | length > 50 %}
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="{{ user.affiliation }}">
+                            {{ user.affiliation | truncate(50) }}
+                        </span>
+                      {% else %}
+                        <span>
+                          {{ user.affiliation | truncate(50) }}
+                        </span>
+                      {% endif %}
+                    {% endif %}
+                  </td>
+                  <td class="d-none d-md-table-cell pe-4">
+                    <span>
+                      {% if user.country %}
+                        <i class="flag-{{ user.country.lower() }}"></i>
+                        {{ lookup_country_code(user.country) }}
+                      {% endif %}
+                    </span>
+                  </td>
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if users.pages > 1 %}
+      <div class="row mt-4">
+        <div class="col-md-12">
+          <div class="text-center font-monospace">
+            <span class="text-muted small">{% trans %}Page{% endtrans %}</span><br>
+
+            <div class="d-inline-flex align-items-center gap-2 mt-1">
+              {% if users.page != 1 %}
+                <a href="{{ prev_page }}" class="btn btn-sm btn-outline-secondary">&lt;&lt; PREV</a>
+              {% endif %}
+
+              <select class="page-select form-select form-select-sm" style="width: auto; display: inline-block;">
+                {% for page in range(1, users.pages + 1) %}
+                  <option {% if users.page == page %}selected{% endif %}>{{ page }}</option>
+                {% endfor %}
+              </select>
+
+              {% if users.next_num %}
+                <a href="{{ next_page }}" class="btn btn-sm btn-outline-secondary">NEXT &gt;&gt;</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/users/list.js") }}
+{% endblock %}
