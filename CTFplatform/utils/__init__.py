@@ -1,4 +1,6 @@
 import json
+import os
+import time
 from enum import Enum
 
 import cmarkgfm
@@ -41,28 +43,44 @@ def get_asset_json(path):
     return _get_asset_json(path)
 
 
+_LOCAL_CONFIG_CACHE = {}
+_LOCAL_CONFIG_TS = 0.0
+_LOCAL_CONFIG_TTL = 15.0
+
+
+def _clear_local_config_cache():
+    global _LOCAL_CONFIG_CACHE, _LOCAL_CONFIG_TS
+    _LOCAL_CONFIG_CACHE = {}
+    _LOCAL_CONFIG_TS = 0.0
+
+
+def _parse_config_value(value):
+    if value and value.isdigit():
+        return int(value)
+    elif value and isinstance(value, string_types):
+        if value.lower() == "true":
+            return True
+        elif value.lower() == "false":
+            return False
+        else:
+            return value
+    return KeyError
+
+
 @cache.memoize()
 def _get_config(key):
     config = db.session.execute(
         Configs.__table__.select().where(Configs.key == key)
     ).fetchone()
     if config and config.value:
-        value = config.value
-        if value and value.isdigit():
-            return int(value)
-        elif value and isinstance(value, string_types):
-            if value.lower() == "true":
-                return True
-            elif value.lower() == "false":
-                return False
-            else:
-                return value
+        return _parse_config_value(config.value)
     # Flask-Caching is unable to roundtrip a value of None.
     # Return an exception so that we can still cache and avoid the db hit
     return KeyError
 
 
 def get_config(key, default=None):
+    global _LOCAL_CONFIG_CACHE, _LOCAL_CONFIG_TS
     # Look up the config in the local PRESET_CONFIGS store first
     preset_configs = app.config.get("PRESET_CONFIGS")
     if preset_configs and key in app.config.get("PRESET_CONFIGS"):
@@ -72,7 +90,19 @@ def get_config(key, default=None):
     if isinstance(key, Enum):
         key = str(key)
 
-    value = _get_config(key)
+    if os.getenv("VERCEL"):
+        now = time.monotonic()
+        if not _LOCAL_CONFIG_CACHE or (now - _LOCAL_CONFIG_TS) > _LOCAL_CONFIG_TTL:
+            rows = db.session.execute(Configs.__table__.select()).fetchall()
+            _LOCAL_CONFIG_CACHE = {
+                r.key: (_parse_config_value(r.value) if r.value else KeyError)
+                for r in rows
+            }
+            _LOCAL_CONFIG_TS = now
+        value = _LOCAL_CONFIG_CACHE.get(key, KeyError)
+    else:
+        value = _get_config(key)
+
     if value is KeyError:
         # These defaults are used in situations where setup was skipped or partially completed
         if default is None and key in DEFAULTS:
@@ -96,6 +126,7 @@ def set_config(key, value):
         key = str(key)
 
     cache.delete_memoized(_get_config, key)
+    _clear_local_config_cache()
     return config
 
 

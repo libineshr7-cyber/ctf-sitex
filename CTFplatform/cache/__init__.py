@@ -124,8 +124,13 @@ def calculate_param_hash(params, allowed_params=None):
 
 
 def clear_config():
-    from CTFplatform.utils import _get_config, get_app_config
+    from CTFplatform.utils import (
+        _clear_local_config_cache,
+        _get_config,
+        get_app_config,
+    )
 
+    _clear_local_config_cache()
     cache.delete_memoized(_get_config)
     cache.delete_memoized(get_app_config)
 
