@@ -829,9 +829,16 @@ main {
     backdrop-filter: blur(12px);
     border: 1px solid var(--wz-border);
     border-radius: var(--wz-radius);
+    font-family: var(--font-tech, "Rajdhani", sans-serif);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #cbd5e1;
+}
+
+.wz-challenges-legend code {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: #94a3b8;
+    font-size: 0.82rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -932,12 +939,37 @@ main {
     margin-bottom: 2.5rem;
 }
 
+.bo-span-3 {
+    grid-column: span 3;
+}
+
 .bo-span-4 {
     grid-column: span 4;
 }
 
 .bo-span-6 {
     grid-column: span 6;
+}
+
+.wz-domain-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    background: color-mix(in srgb, var(--domain-accent, #ff8c24) 14%, rgba(12, 16, 24, 0.9));
+    border: 1px solid color-mix(in srgb, var(--domain-accent, #ff8c24) 45%, transparent);
+    color: var(--domain-accent, #ff8c24);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--domain-accent, #ff8c24) 24%, transparent);
+    flex-shrink: 0;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bo-bento-card:hover .wz-domain-icon {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--domain-accent, #ff8c24) 45%, transparent);
 }
 
 .bo-bento-card {

@@ -184,6 +184,11 @@ class ChallengeSettingsForm(BaseForm):
         description="How long the timeout lasts in seconds for max attempts (if set to timeout). Default is 300 seconds",
         default=300,
     )
+    flag_submit_cooldown = IntegerField(
+        "Flag Submission Cooldown (Seconds)",
+        description="Cooldown duration in seconds for each player after submitting a flag (0 = disabled)",
+        default=0,
+    )
     hints_free_public_access = SelectField(
         "Hints Free Public Access",
         description="Control whether users must be logged in to see free hints (hints without cost or requirements)",

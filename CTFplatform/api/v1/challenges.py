@@ -1,4 +1,5 @@
 import math
+import time
 from datetime import datetime, timedelta
 from typing import List  # noqa: I001
 
@@ -751,6 +752,29 @@ class ChallengeAttempt(Resource):
 
         chal_class = get_chal_class(challenge.type)
 
+        # Per-player flag submission cooldown configured by Admin
+        try:
+            flag_cooldown = max(0, int(get_config("flag_submit_cooldown", 0) or 0))
+        except (TypeError, ValueError):
+            flag_cooldown = 0
+
+        if flag_cooldown > 0 and not current_user.is_admin():
+            cooldown_key = f"flag_submit_cooldown_{user.id}"
+            cooldown_until = cache.get(cooldown_key)
+            now_ts = time.time()
+            if cooldown_until is not None and float(cooldown_until) > now_ts:
+                remaining = max(1, int(math.ceil(float(cooldown_until) - now_ts)))
+                return (
+                    {
+                        "success": True,
+                        "data": {
+                            "status": "ratelimited",
+                            "message": f"Cooldown active. Please wait {remaining} second{'s' if remaining != 1 else ''} before submitting another flag.",
+                        },
+                    },
+                    429,
+                )
+
         # Anti-bruteforce / submitting Flags too quickly
         recent_fails = current_user.get_wrong_submissions_per_delta(user.account_id)
         kpm = len(recent_fails)
@@ -892,6 +916,12 @@ class ChallengeAttempt(Resource):
             # Challenge not solved yet
             if not solves:
                 response = chal_class.attempt(challenge, request)
+                if flag_cooldown > 0 and not current_user.is_admin():
+                    cache.set(
+                        f"flag_submit_cooldown_{user.id}",
+                        time.time() + flag_cooldown,
+                        timeout=flag_cooldown,
+                    )
                 # TODO: XPLOITX 4.0 We should remove the tuple strategy for Challenge plugins in favor of ChallengeResponse
                 if isinstance(response, tuple):
                     status = response[0]

@@ -6,6 +6,24 @@ from CTFplatform.constants.email import (
     DEFAULT_SUCCESSFUL_REGISTRATION_EMAIL_BODY,
     DEFAULT_USER_CREATION_EMAIL_BODY,
 )
+from CTFplatform.constants.email import (
+    DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT as DEFAULT_PASSWORD_CHANGE_ALERT_SUBJECT,
+)
+from CTFplatform.constants.email import (
+    DEFAULT_PASSWORD_RESET_SUBJECT as DEFAULT_PASSWORD_RESET_SUBJECT,
+)
+from CTFplatform.constants.email import (
+    DEFAULT_SUCCESSFUL_REGISTRATION_EMAIL_SUBJECT as DEFAULT_SUCCESSFUL_REGISTRATION_EMAIL_SUBJECT,
+)
+from CTFplatform.constants.email import (
+    DEFAULT_USER_CREATION_EMAIL_SUBJECT as DEFAULT_USER_CREATION_EMAIL_SUBJECT,
+)
+from CTFplatform.constants.email import (
+    DEFAULT_VERIFICATION_EMAIL_BODY as DEFAULT_VERIFICATION_EMAIL_BODY,
+)
+from CTFplatform.constants.email import (
+    DEFAULT_VERIFICATION_EMAIL_SUBJECT as DEFAULT_VERIFICATION_EMAIL_SUBJECT,
+)
 from CTFplatform.models import Users
 from CTFplatform.utils import get_config
 from CTFplatform.utils.config import get_mail_provider

@@ -16,9 +16,17 @@
 	<div class="form-group">
 		<label>
 			Category<br>
-			<small class="form-text text-muted">Challenge Category</small>
+			<small class="form-text text-muted">Challenge Domain</small>
 		</label>
-		<input type="text" class="form-control chal-category" name="category" value="{{ challenge.category }}">
+		{% set valid_domains = ['OSINT', 'Steganography', 'Cryptography', 'Digital Forensics', 'Networking', 'Web', 'Pwn', 'Misc'] %}
+		<select class="form-control custom-select chal-category" name="category" required>
+			{% if challenge.category and challenge.category not in valid_domains %}
+			<option value="{{ challenge.category }}" selected>{{ challenge.category }} (Legacy)</option>
+			{% endif %}
+			{% for domain in valid_domains %}
+			<option value="{{ domain }}" {% if challenge.category == domain %}selected{% endif %}>{{ domain }}</option>
+			{% endfor %}
+		</select>
 	</div>
 	{% endblock %}
 

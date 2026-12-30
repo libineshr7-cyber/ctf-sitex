@@ -3,6 +3,7 @@
     {% set hints_free_public_access = "true" if hints_free_public_access == True else "false" %}
 	{% set max_attempts_behavior = "timeout" if max_attempts_behavior == "timeout" else "lockout" %}
 	{% set max_attempts_timeout = 300 if max_attempts_timeout is not defined else max_attempts_timeout %}
+	{% set flag_submit_cooldown = 0 if flag_submit_cooldown is not defined else flag_submit_cooldown %}
 	{% set challenge_ratings = public if challenge_ratings is not defined else challenge_ratings %}
 	{% 
 		with form = Forms.config.ChallengeSettingsForm(
@@ -10,6 +11,7 @@
 			hints_free_public_access=hints_free_public_access, 
 			max_attempts_behavior=max_attempts_behavior,
 			max_attempts_timeout=max_attempts_timeout,
+			flag_submit_cooldown=flag_submit_cooldown,
 			challenge_ratings=challenge_ratings,
 		) 
 	%}
@@ -33,6 +35,13 @@
 			{{ form.max_attempts_timeout(class="form-control custom-select") }}
 			<small class="form-text text-muted">
 				{{ form.max_attempts_timeout.description }}
+			</small>
+		</div>
+		<div class="form-group">
+			{{ form.flag_submit_cooldown.label }}
+			{{ form.flag_submit_cooldown(class="form-control", min="0") }}
+			<small class="form-text text-muted">
+				{{ form.flag_submit_cooldown.description }}
 			</small>
 		</div>
 		<div class="form-group">

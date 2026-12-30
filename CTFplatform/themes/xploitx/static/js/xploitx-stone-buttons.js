@@ -6,77 +6,84 @@
 (function () {
   'use strict';
 
-  // Warzone Combat Sector definitions (matched to emblem colors)
+  // Warzone Combat Sector definitions (7 final domains)
   const STONES_DATA = [
     {
       id: 'osint',
+      route: '/osint',
+      emblem: '/themes/xploitx/static/img/sectors/sector-osint.jpg',
       name: 'OSINT',
       fullName: 'Open Source Intelligence',
       colorCss: '#ff8c24',
       glowCss: 'rgba(255, 140, 36, 0.85)',
       categories: ['osint', 'recon', 'intel', 'geo', 'social'],
-      subTracks: ['Social Recon', 'Geolocation', 'Domain Intel', 'All OSINT'],
       desc: 'Information Gathering & Digital Footprinting'
     },
     {
-      id: 'forensics',
-      name: 'FORENSICS',
-      fullName: 'Digital Forensics',
-      colorCss: '#ffd166',
-      glowCss: 'rgba(255, 209, 102, 0.85)',
-      categories: ['forensics', 'forensic', 'pcap', 'network', 'memory', 'disk', 'wireshark'],
-      subTracks: ['PCAP Analysis', 'Memory Dumps', 'Disk Artifacts', 'All Forensics'],
-      desc: 'Packet Captures, Memory Imaging & Incident Investigation'
-    },
-    {
       id: 'stego',
+      route: '/steganography',
+      emblem: '/themes/xploitx/static/img/sectors/sector-stego.jpg',
       name: 'STEGANOGRAPHY',
       fullName: 'Steganography',
       colorCss: '#e63946',
       glowCss: 'rgba(230, 57, 70, 0.9)',
       categories: ['stego', 'steganography', 'audio', 'image', 'lsb', 'hidden'],
-      subTracks: ['LSB & Visual', 'Audio Spectrograms', 'Polyglot Files', 'All Stego'],
       desc: 'Hidden Secrets in Pixels, Audio Waves & Data Containers'
     },
     {
       id: 'crypto',
+      route: '/cryptography',
+      emblem: '/themes/xploitx/static/img/sectors/sector-crypto.jpg',
       name: 'CRYPTOGRAPHY',
       fullName: 'Cryptography',
       colorCss: '#ff5a1f',
       glowCss: 'rgba(255, 90, 31, 0.9)',
       categories: ['crypto', 'cryptography', 'rsa', 'cipher', 'aes', 'hashes'],
-      subTracks: ['Classical Ciphers', 'Modern RSA/ECC', 'Cryptanalysis', 'All Crypto'],
       desc: 'Mathematical Ciphers, Asymmetric Math & Key Attacks'
     },
     {
-      id: 'reverse',
-      name: 'REV ENGINEERING',
-      fullName: 'Reverse Engineering',
-      colorCss: '#38e54d',
-      glowCss: 'rgba(56, 229, 77, 0.85)',
-      categories: ['rev', 'reverse', 'reversing', 'binary', 'assembly', 'decompile'],
-      subTracks: ['Static Analysis', 'Dynamic Debugging', 'Decompilation', 'All Rev'],
-      desc: 'Binary Disassembly, Decompilation & Logic Extraction'
+      id: 'forensics',
+      route: '/digital-forensics',
+      emblem: '/themes/xploitx/static/img/sectors/sector-forensics.jpg',
+      name: 'DIGITAL FORENSICS',
+      fullName: 'Digital Forensics',
+      colorCss: '#ffd166',
+      glowCss: 'rgba(255, 209, 102, 0.85)',
+      categories: ['forensic', 'forensics', 'digital forensics', 'memory', 'disk', 'evidence'],
+      desc: 'Memory Imaging, Disk Artifacts & Incident Investigation'
     },
     {
-      id: 'others',
-      name: 'SPEC-OPS',
-      fullName: 'Extended Multi-Tracks',
-      colorCss: '#ff5500',
-      glowCss: 'rgba(255, 85, 0, 0.9)',
-      categories: ['web', 'pwn', 'misc', 'hardware', 'jail', 'blockchain'],
-      subTracks: ['Web Exploitation', 'Binary / Pwn', 'Miscellaneous', 'Hardware', 'All Spec-Ops'],
-      desc: 'Web Application Hacking, Binary Exploitation & Hardware Labs'
-    },
-    {
-      id: 'ai_cloud',
-      name: 'UAV & AI OPS',
-      fullName: 'AI & Cloud Warfare',
+      id: 'networking',
+      route: '/networking',
+      emblem: '/themes/xploitx/static/img/sectors/sector-uav.jpg',
+      name: 'NETWORKING',
+      fullName: 'Networking',
       colorCss: '#38bdf8',
       glowCss: 'rgba(56, 189, 248, 0.9)',
-      categories: ['ai', 'ml', 'llm', 'prompt', 'cloud', 'aws', 'k8s', 'kubernetes', 'docker'],
-      subTracks: ['Prompt Injection', 'Model Extraction', 'Cloud & K8s', 'All AI & Cloud'],
-      desc: 'AI Security, LLM Jailbreaks & Cloud Infrastructure Labs'
+      categories: ['network', 'networking', 'pcap', 'wireshark', 'packet', 'tcp', 'dns'],
+      desc: 'Packet Captures, Protocol Analysis & Network Traffic Ops'
+    },
+    {
+      id: 'web',
+      route: '/web',
+      emblem: '/themes/xploitx/static/img/sectors/sector-specops.jpg',
+      name: 'WEB',
+      fullName: 'Web Exploitation',
+      colorCss: '#ff5500',
+      glowCss: 'rgba(255, 85, 0, 0.9)',
+      categories: ['web', 'http', 'api', 'xss', 'sqli', 'ssrf'],
+      desc: 'Web Application Exploitation, APIs & Server-Side Attacks'
+    },
+    {
+      id: 'pwn_misc',
+      route: '/pwn-misc',
+      emblem: '/themes/xploitx/static/img/sectors/sector-reverse.jpg',
+      name: 'PWN-MISC',
+      fullName: 'Pwn & Miscellaneous',
+      colorCss: '#38e54d',
+      glowCss: 'rgba(56, 229, 77, 0.85)',
+      categories: ['pwn-misc', 'pwn', 'misc', 'miscellaneous', 'binary', 'exploit', 'jail'],
+      desc: 'Binary Exploitation, Memory Corruption & Miscellaneous Ops'
     }
   ];
 
@@ -86,29 +93,63 @@
     activeSubTrack: 'ALL',
 
     init() {
-      this.updateHoverHUD(null);
+      const domainFromServer = (window.XPLOITX_ACTIVE_DOMAIN || '').trim();
+      const pathMatch = STONES_DATA.find(s => window.location.pathname === s.route);
+      const initialDomain = domainFromServer || (pathMatch ? pathMatch.id : '');
+
+      if (initialDomain) {
+        this.activateDomain(initialDomain);
+      } else {
+        this.updateHoverHUD(null);
+      }
+
+      this.observeBoard();
     },
 
-    selectStone(stoneId, subTrack = 'ALL') {
-      const isDeselect = (this.activeStone === stoneId && subTrack === 'ALL' && this.activeSubTrack === 'ALL');
-      this.activeStone = isDeselect ? null : stoneId;
-      this.activeSubTrack = subTrack;
+    observeBoard() {
+      const board = document.querySelector('[x-data="ChallengeBoard"]');
+      if (!board) return;
+      const observer = new MutationObserver(() => {
+        if (this.activeStone) {
+          this.applyDOMFiltering();
+        }
+      });
+      observer.observe(board, { childList: true, subtree: true });
+    },
 
-      // Update button active states
+    activateDomain(stoneId) {
+      const data = STONES_DATA.find(s => s.id === stoneId);
+      if (!data) return;
+
+      this.activeStone = stoneId;
+      this.activeSubTrack = 'ALL';
+
       document.querySelectorAll('.xploitx-stone-item').forEach(btn => {
         btn.classList.remove('active');
       });
-
-      if (this.activeStone) {
-        const matchingBtn = document.querySelector(`.xploitx-stone-item[data-stone="${this.activeStone}"]`);
-        if (matchingBtn) {
-          matchingBtn.classList.add('active');
-        }
+      const matchingBtn = document.querySelector(`.xploitx-stone-item[data-stone="${stoneId}"]`);
+      if (matchingBtn) {
+        matchingBtn.classList.add('active');
       }
 
       this.updateHoverHUD(null);
       this.renderControlsUI();
       this.filterChallenges();
+    },
+
+    selectStone(stoneId) {
+      if (!stoneId || this.activeStone === stoneId) {
+        window.location.href = '/challenges';
+        return;
+      }
+
+      const target = STONES_DATA.find(s => s.id === stoneId);
+      if (target && target.route) {
+        window.location.href = target.route;
+        return;
+      }
+
+      this.activateDomain(stoneId);
     },
 
     setHover(stoneId) {
@@ -166,30 +207,11 @@
       panel.style.borderColor = activeData.colorCss;
 
       let html = `
-        <div class="subtracks-header">
+        <div class="subtracks-header w-100 d-flex align-items-center flex-wrap gap-2">
           <span class="badge" style="background: ${activeData.glowCss}; border: 1px solid ${activeData.colorCss}; color: #ffffff;">
-            <i class="fas fa-gem me-1"></i> ${activeData.name}
+            <i class="fas fa-crosshairs me-1"></i> ${activeData.name}
           </span>
           <span class="text-muted small ms-2">${activeData.desc}</span>
-        </div>
-        <div class="subtracks-pills">
-      `;
-
-      activeData.subTracks.forEach(sub => {
-        const isActive = (this.activeSubTrack === sub) || (this.activeSubTrack === 'ALL' && sub.startsWith('All'));
-        html += `
-          <button type="button" class="btn btn-sm subtrack-pill ${isActive ? 'active' : ''}" 
-                  style="${isActive ? `background: ${activeData.colorCss} !important; border-color: ${activeData.colorCss} !important; color: #000 !important; font-weight: 800; box-shadow: 0 0 12px ${activeData.glowCss};` : ''}"
-                  onclick="XploitxStones.selectSubTrack('${activeData.id}', '${sub}')">
-            ${sub}
-          </button>
-        `;
-      });
-
-      html += `
-          <button type="button" class="btn btn-sm btn-outline-secondary subtrack-reset ms-auto" onclick="XploitxStones.selectStone(null)">
-            <i class="fas fa-times me-1"></i> SHOW ALL TRACKS
-          </button>
         </div>
       `;
 
@@ -239,18 +261,14 @@
           return;
         }
 
-        if (this.activeStone === 'others') {
-          if (this.activeSubTrack.includes('Web')) {
-            block.style.display = catName.includes('web') ? '' : 'none';
-          } else if (this.activeSubTrack.includes('Pwn') || this.activeSubTrack.includes('Binary')) {
+        if (this.activeStone === 'pwn_misc') {
+          if (this.activeSubTrack.includes('Pwn') || this.activeSubTrack.includes('Binary')) {
             block.style.display = (catName.includes('pwn') || catName.includes('bin') || catName.includes('exploit')) ? '' : 'none';
           } else if (this.activeSubTrack.includes('Misc')) {
             block.style.display = catName.includes('misc') ? '' : 'none';
-          } else if (this.activeSubTrack.includes('Hardware')) {
-            block.style.display = (catName.includes('hard') || catName.includes('hw')) ? '' : 'none';
           } else {
-            const isDedicated = ['osint', 'recon', 'rev', 'binary', 'forensic', 'pcap', 'crypto', 'rsa', 'cipher', 'stego', 'lsb'].some(k => catName.includes(k));
-            block.style.display = !isDedicated ? '' : 'none';
+            const matches = activeData.categories.some(term => catName.includes(term));
+            block.style.display = matches ? '' : 'none';
           }
           return;
         }

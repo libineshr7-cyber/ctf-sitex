@@ -289,9 +289,16 @@ Alpine.data("ChallengeBoard", () => ({
 
   getCategories() {
     const categories = [];
+    const normalizeCategory = cat => {
+      const lower = (cat || "").trim().toLowerCase();
+      if (lower === "pwn" || lower === "misc" || lower === "pwn-misc") {
+        return "Pwn-Misc";
+      }
+      return cat;
+    };
 
     this.challenges.forEach(challenge => {
-      const { category } = challenge;
+      const category = normalizeCategory(challenge.category);
 
       if (!categories.includes(category)) {
         categories.push(category);
@@ -315,9 +322,18 @@ Alpine.data("ChallengeBoard", () => ({
 
   getChallenges(category) {
     let challenges = this.challenges;
+    const normalizeCategory = cat => {
+      const lower = (cat || "").trim().toLowerCase();
+      if (lower === "pwn" || lower === "misc" || lower === "pwn-misc") {
+        return "Pwn-Misc";
+      }
+      return cat;
+    };
 
     if (category !== null) {
-      challenges = this.challenges.filter(challenge => challenge.category === category);
+      challenges = this.challenges.filter(
+        challenge => normalizeCategory(challenge.category) === category
+      );
     }
 
     try {

@@ -19,10 +19,20 @@
 		<label>
 			Category:<br>
 			<small class="form-text text-muted">
-				The category of your challenge
+				The domain of your challenge
 			</small>
 		</label>
-		<input type="text" class="form-control" name="category" placeholder="Enter challenge category">
+		<select class="form-control custom-select" name="category" required>
+			<option value="" disabled selected>Select challenge domain...</option>
+			<option value="OSINT">OSINT</option>
+			<option value="Steganography">Steganography</option>
+			<option value="Cryptography">Cryptography</option>
+			<option value="Digital Forensics">Digital Forensics</option>
+			<option value="Networking">Networking</option>
+			<option value="Web">Web</option>
+			<option value="Pwn">Pwn</option>
+			<option value="Misc">Misc</option>
+		</select>
 	</div>
 	{% endblock %}
 

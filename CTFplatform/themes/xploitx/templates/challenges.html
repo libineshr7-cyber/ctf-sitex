@@ -29,7 +29,7 @@
       <div class="xploitx-stones-header">
         <div class="xploitx-stones-title">
           <i class="fas fa-crosshairs"></i>
-          <span>WARZONE SECTORS &bull; 7 DIVISIONS &bull; 10 TRACKS</span>
+          <span>WARZONE SECTORS &bull; 7 DOMAINS</span>
         </div>
         <div class="xploitx-stones-badge">
           <i class="fas fa-fire me-1"></i> TACTICAL STRIKE UNITS
@@ -41,16 +41,23 @@
         <div id="xploitx-stones-hover-label">
           <span class="text-muted small"><i class="fas fa-crosshairs me-1 text-warning"></i> SELECT A COMBAT SECTOR TO DEPLOY &amp; ENGAGE TARGETS</span>
         </div>
-        <div class="d-none d-md-flex align-items-center gap-2">
+        <div class="{% if active_domain %}d-flex{% else %}d-none d-md-flex{% endif %} align-items-center gap-2">
+          {% if active_domain %}
+          <a href="{{ url_for('challenges.listing') }}" class="btn btn-sm btn-outline-warning px-3 py-1 small">
+            <i class="fas fa-arrow-left me-1"></i> BACK TO DOMAINS
+          </a>
+          {% else %}
           <button type="button" class="btn btn-sm btn-outline-success px-2 py-1 small" onclick="XploitxStones.selectStone(null)">
             <i class="fas fa-border-all me-1"></i> ALL SECTORS
           </button>
+          {% endif %}
         </div>
       </div>
 
-      <!-- 6 Warzone Combat Sector Buttons -->
+      {% if not active_domain %}
+      <!-- 7 Warzone Combat Sector Buttons -->
       <div class="xploitx-stones-deck">
-        <!-- 1. OSINT (Recon Sector) -->
+        <!-- 1. OSINT -->
         <button type="button"
                 class="xploitx-stone-item"
                 data-stone="osint"
@@ -70,31 +77,11 @@
           </div>
         </button>
 
-        <!-- 2. FORENSICS (Intel Sector) -->
-        <button type="button"
-                class="xploitx-stone-item"
-                data-stone="forensics"
-                style="--stone-color: #ffd166; --stone-glow: rgba(255, 209, 102, 0.85); --stone-aura: rgba(255, 209, 102, 0.35); --anim-delay: 0.4s;"
-                onclick="XploitxStones.selectStone('forensics')"
-                onmouseenter="XploitxStones.setHover('forensics')"
-                onmouseleave="XploitxStones.setHover(null)">
-          <div class="xploitx-stone-visual wz-sector-emblem">
-            <div class="xploitx-stone-aura"></div>
-            <div class="wz-sector-sweep"></div>
-            <div class="wz-sector-ring"></div>
-            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-forensics.jpg') }}" alt="Forensics Sector" class="wz-sector-img">
-          </div>
-          <div class="xploitx-stone-meta">
-            <span class="xploitx-stone-name">FORENSICS</span>
-            <span class="xploitx-stone-sub">BRAVO &bull; INTEL</span>
-          </div>
-        </button>
-
-        <!-- 3. STEGANOGRAPHY (Covert Sector) -->
+        <!-- 2. STEGANOGRAPHY -->
         <button type="button"
                 class="xploitx-stone-item"
                 data-stone="stego"
-                style="--stone-color: #e63946; --stone-glow: rgba(230, 57, 70, 0.9); --stone-aura: rgba(230, 57, 70, 0.4); --anim-delay: 0.8s;"
+                style="--stone-color: #e63946; --stone-glow: rgba(230, 57, 70, 0.9); --stone-aura: rgba(230, 57, 70, 0.4); --anim-delay: 0.4s;"
                 onclick="XploitxStones.selectStone('stego')"
                 onmouseenter="XploitxStones.setHover('stego')"
                 onmouseleave="XploitxStones.setHover(null)">
@@ -106,15 +93,15 @@
           </div>
           <div class="xploitx-stone-meta">
             <span class="xploitx-stone-name">STEGANOGRAPHY</span>
-            <span class="xploitx-stone-sub">CHARLIE &bull; COVERT</span>
+            <span class="xploitx-stone-sub">BRAVO &bull; COVERT</span>
           </div>
         </button>
 
-        <!-- 4. CRYPTOGRAPHY (Cipher Sector) -->
+        <!-- 3. CRYPTOGRAPHY -->
         <button type="button"
                 class="xploitx-stone-item"
                 data-stone="crypto"
-                style="--stone-color: #ff5a1f; --stone-glow: rgba(255, 90, 31, 0.9); --stone-aura: rgba(255, 90, 31, 0.4); --anim-delay: 1.2s;"
+                style="--stone-color: #ff5a1f; --stone-glow: rgba(255, 90, 31, 0.9); --stone-aura: rgba(255, 90, 31, 0.4); --anim-delay: 0.8s;"
                 onclick="XploitxStones.selectStone('crypto')"
                 onmouseenter="XploitxStones.setHover('crypto')"
                 onmouseleave="XploitxStones.setHover(null)">
@@ -126,72 +113,93 @@
           </div>
           <div class="xploitx-stone-meta">
             <span class="xploitx-stone-name">CRYPTOGRAPHY</span>
-            <span class="xploitx-stone-sub">DELTA &bull; CIPHERS</span>
+            <span class="xploitx-stone-sub">CHARLIE &bull; CIPHERS</span>
           </div>
         </button>
 
-        <!-- 5. REV ENGINEERING (Ordnance Sector) -->
+        <!-- 4. DIGITAL FORENSICS -->
         <button type="button"
                 class="xploitx-stone-item"
-                data-stone="reverse"
-                style="--stone-color: #38e54d; --stone-glow: rgba(56, 229, 77, 0.85); --stone-aura: rgba(56, 229, 77, 0.35); --anim-delay: 1.6s;"
-                onclick="XploitxStones.selectStone('reverse')"
-                onmouseenter="XploitxStones.setHover('reverse')"
+                data-stone="forensics"
+                style="--stone-color: #ffd166; --stone-glow: rgba(255, 209, 102, 0.85); --stone-aura: rgba(255, 209, 102, 0.35); --anim-delay: 1.2s;"
+                onclick="XploitxStones.selectStone('forensics')"
+                onmouseenter="XploitxStones.setHover('forensics')"
                 onmouseleave="XploitxStones.setHover(null)">
           <div class="xploitx-stone-visual wz-sector-emblem">
             <div class="xploitx-stone-aura"></div>
             <div class="wz-sector-sweep"></div>
             <div class="wz-sector-ring"></div>
-            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-reverse.jpg') }}" alt="Reverse Engineering Sector" class="wz-sector-img">
+            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-forensics.jpg') }}" alt="Digital Forensics Sector" class="wz-sector-img">
           </div>
           <div class="xploitx-stone-meta">
-            <span class="xploitx-stone-name">REV ENGINEERING</span>
-            <span class="xploitx-stone-sub">ECHO &bull; BINARY</span>
+            <span class="xploitx-stone-name">DIGITAL FORENSICS</span>
+            <span class="xploitx-stone-sub">DELTA &bull; INTEL</span>
           </div>
         </button>
 
-        <!-- 6. SPEC-OPS (Multi-Track Sector) -->
+        <!-- 5. NETWORKING -->
         <button type="button"
                 class="xploitx-stone-item"
-                data-stone="others"
+                data-stone="networking"
+                style="--stone-color: #38bdf8; --stone-glow: rgba(56, 189, 248, 0.9); --stone-aura: rgba(56, 189, 248, 0.35); --anim-delay: 1.6s;"
+                onclick="XploitxStones.selectStone('networking')"
+                onmouseenter="XploitxStones.setHover('networking')"
+                onmouseleave="XploitxStones.setHover(null)">
+          <div class="xploitx-stone-visual wz-sector-emblem">
+            <div class="xploitx-stone-aura"></div>
+            <div class="wz-sector-sweep"></div>
+            <div class="wz-sector-ring"></div>
+            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-uav.jpg') }}" alt="Networking Sector" class="wz-sector-img">
+          </div>
+          <div class="xploitx-stone-meta">
+            <span class="xploitx-stone-name">NETWORKING</span>
+            <span class="xploitx-stone-sub">ECHO &bull; PACKETS</span>
+          </div>
+        </button>
+
+        <!-- 6. WEB -->
+        <button type="button"
+                class="xploitx-stone-item"
+                data-stone="web"
                 style="--stone-color: #ff5500; --stone-glow: rgba(255, 85, 0, 0.9); --stone-aura: rgba(255, 85, 0, 0.35); --anim-delay: 2.0s;"
-                onclick="XploitxStones.selectStone('others')"
-                onmouseenter="XploitxStones.setHover('others')"
+                onclick="XploitxStones.selectStone('web')"
+                onmouseenter="XploitxStones.setHover('web')"
                 onmouseleave="XploitxStones.setHover(null)">
           <div class="xploitx-stone-visual wz-sector-emblem">
             <div class="xploitx-stone-aura"></div>
             <div class="wz-sector-sweep"></div>
             <div class="wz-sector-ring"></div>
-            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-specops.jpg') }}" alt="Spec-Ops Sector" class="wz-sector-img">
+            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-specops.jpg') }}" alt="Web Sector" class="wz-sector-img">
           </div>
           <div class="xploitx-stone-meta">
-            <span class="xploitx-stone-name">SPEC-OPS</span>
-            <span class="xploitx-stone-sub">FOXTROT &bull; 4 TRACKS</span>
+            <span class="xploitx-stone-name">WEB</span>
+            <span class="xploitx-stone-sub">FOXTROT &bull; WEB OPS</span>
           </div>
         </button>
 
-        <!-- 7. AI & CLOUD (Next-Gen Sector) -->
+        <!-- 7. PWN-MISC -->
         <button type="button"
                 class="xploitx-stone-item"
-                data-stone="ai_cloud"
-                style="--stone-color: #38bdf8; --stone-glow: rgba(56, 189, 248, 0.9); --stone-aura: rgba(56, 189, 248, 0.35); --anim-delay: 2.4s;"
-                onclick="XploitxStones.selectStone('ai_cloud')"
-                onmouseenter="XploitxStones.setHover('ai_cloud')"
+                data-stone="pwn_misc"
+                style="--stone-color: #38e54d; --stone-glow: rgba(56, 229, 77, 0.85); --stone-aura: rgba(56, 229, 77, 0.35); --anim-delay: 2.4s;"
+                onclick="XploitxStones.selectStone('pwn_misc')"
+                onmouseenter="XploitxStones.setHover('pwn_misc')"
                 onmouseleave="XploitxStones.setHover(null)">
           <div class="xploitx-stone-visual wz-sector-emblem">
             <div class="xploitx-stone-aura"></div>
             <div class="wz-sector-sweep"></div>
             <div class="wz-sector-ring"></div>
-            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-uav.jpg') }}" alt="UAV and AI Ops Sector" class="wz-sector-img">
+            <img src="{{ url_for('views.themes_beta', theme='xploitx', path='img/sectors/sector-reverse.jpg') }}" alt="Pwn-Misc Sector" class="wz-sector-img">
           </div>
           <div class="xploitx-stone-meta">
-            <span class="xploitx-stone-name">UAV &amp; AI OPS</span>
-            <span class="xploitx-stone-sub">GOLF &bull; AI &amp; CLOUD</span>
+            <span class="xploitx-stone-name">PWN-MISC</span>
+            <span class="xploitx-stone-sub">GOLF &bull; PWN &amp; MISC</span>
           </div>
         </button>
       </div>
+      {% endif %}
 
-      <!-- Expandable Subtracks Bar (for Others: Web, Pwn, Misc, Hardware) -->
+      <!-- Active Domain Banner -->
       <div id="xploitx-stones-subtracks-bar">
         <!-- Injected dynamically by xploitx-stone-buttons.js -->
       </div>
@@ -200,7 +208,7 @@
     <!-- WARZONE TACTICAL BRIEFING BAR -->
     <div class="wz-challenges-legend">
       <div class="d-flex flex-wrap align-items-center gap-3">
-        <span><i class="fas fa-flag text-warning me-1"></i> FLAG FORMAT: <code class="text-light">xploitx{...}</code></span>
+        <span><i class="fas fa-flag text-warning me-1"></i> FLAG FORMAT: <code class="text-light">XploitX{...}</code></span>
         <span><i class="fas fa-bolt text-danger me-1"></i> SCORING: <span class="text-light">DYNAMIC</span></span>
       </div>
       <div class="d-flex align-items-center gap-3">
@@ -265,6 +273,9 @@
 {% endblock %}
 
 {% block scripts %}
+  <script type="text/javascript">
+    window.XPLOITX_ACTIVE_DOMAIN = {{ active_domain | default('', true) | tojson }};
+  </script>
   {{ Assets.js("assets/js/challenges.js") }}
-  <script src="{{ url_for('views.themes_beta', theme='xploitx', path='js/xploitx-stone-buttons.js') }}?v=3.3"></script>
+  <script src="{{ url_for('views.themes_beta', theme='xploitx', path='js/xploitx-stone-buttons.js') }}?v=4.3"></script>
 {% endblock %}

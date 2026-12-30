@@ -50,7 +50,7 @@
   <div class="row">
     <div class="col-md-7 form-group">
       <label>Sectors Header Title</label>
-      <input type="text" class="form-control" name="wz_sectors_title" placeholder="WARZONE SECTORS • 7 DIVISIONS • 10 TRACKS">
+      <input type="text" class="form-control" name="wz_sectors_title" placeholder="WARZONE SECTORS • 7 DOMAINS">
     </div>
     <div class="col-md-5 form-group">
       <label>Sectors Header Badge</label>
@@ -60,12 +60,12 @@
 
   {% set wz_sectors = [
     ('osint', 'OSINT', 'ALPHA • RECON', 'Social Recon, Geolocation, Domain Intel, All OSINT'),
-    ('forensics', 'FORENSICS', 'BRAVO • INTEL', 'PCAP Analysis, Memory Dumps, Disk Artifacts, All Forensics'),
-    ('stego', 'STEGANOGRAPHY', 'CHARLIE • COVERT', 'LSB & Visual, Audio Spectrograms, Polyglot Files, All Stego'),
-    ('crypto', 'CRYPTOGRAPHY', 'DELTA • CIPHERS', 'Classical Ciphers, Modern RSA/ECC, Cryptanalysis, All Crypto'),
-    ('reverse', 'REV ENGINEERING', 'ECHO • BINARY', 'Static Analysis, Dynamic Debugging, Decompilation, All Rev'),
-    ('others', 'SPEC-OPS', 'FOXTROT • 4 TRACKS', 'Web Exploitation, Binary / Pwn, Miscellaneous, Hardware, All Spec-Ops'),
-    ('ai_cloud', 'UAV & AI OPS', 'GOLF • AI & CLOUD', 'AI / LLM Security, Cloud & Containers, Blockchain / Web3, All AI & Cloud')
+    ('stego', 'STEGANOGRAPHY', 'BRAVO • COVERT', 'LSB & Visual, Audio Spectrograms, Polyglot Files, All Steganography'),
+    ('crypto', 'CRYPTOGRAPHY', 'CHARLIE • CIPHERS', 'Classical Ciphers, Modern RSA/ECC, Cryptanalysis, All Cryptography'),
+    ('forensics', 'DIGITAL FORENSICS', 'DELTA • INTEL', 'Memory Dumps, Disk Artifacts, File Recovery, All Digital Forensics'),
+    ('networking', 'NETWORKING', 'ECHO • PACKETS', 'PCAP Analysis, Traffic Protocols, Routing & DNS, All Networking'),
+    ('web', 'WEB', 'FOXTROT • WEB OPS', 'Injection & Auth, Client-Side / XSS, API Security, All Web'),
+    ('pwn_misc', 'PWN-MISC', 'GOLF • PWN & MISC', 'Binary / Pwn, Miscellaneous, All Pwn-Misc')
   ] %}
 
   {% for sid, sname, ssub, stracks in wz_sectors %}
