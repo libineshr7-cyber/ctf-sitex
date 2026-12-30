@@ -281,9 +281,24 @@ def create_app(config="CTFplatform.config.Config"):
             db.create_all()
             stamp_latest_revision()
         else:
-            # This creates tables instead of db.create_all()
-            # Allows migrations to happen properly
-            upgrade()
+            # On Vercel serverless, skip loading all Alembic migrations on every cold start
+            # if the database is already stamped with an alembic_version.
+            skip_upgrade = False
+            if os.getenv("VERCEL"):
+                try:
+                    from sqlalchemy import text
+
+                    row = db.session.execute(
+                        text("SELECT version_num FROM alembic_version LIMIT 1")
+                    ).fetchone()
+                    if row is not None:
+                        skip_upgrade = True
+                except Exception:
+                    db.session.rollback()
+            if not skip_upgrade:
+                # This creates tables instead of db.create_all()
+                # Allows migrations to happen properly
+                upgrade()
 
         from CTFplatform.models import ma
 

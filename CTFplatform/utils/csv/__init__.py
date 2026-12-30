@@ -361,6 +361,13 @@ def load_users_teams_csv(dict_reader):
     user_schema = UserSchema()
     team_schema = TeamSchema()
     errors = []
+
+    # Bulk-load existing users & teams once to avoid N+1 SELECT queries per row
+    all_users = Users.query.all()
+    users_by_email = {u.email: u for u in all_users if u.email}
+    users_by_name = {u.name: u for u in all_users if u.name}
+    teams_by_name = {t.name: t for t in Teams.query.all() if t.name}
+
     for i, line in enumerate(dict_reader):
         # Throw away fields that we can't use
         _ = line.pop("id", None)
@@ -395,17 +402,14 @@ def load_users_teams_csv(dict_reader):
         # Reuse existing user if already imported previously (avoids duplicate failure)
         user_name = (line.get("name") or "").strip()
         user_email = (line.get("email") or "").strip()
-        existing_user = None
-        if user_email:
-            existing_user = Users.query.filter_by(email=user_email).first()
-        if existing_user is None and user_name:
-            existing_user = Users.query.filter_by(name=user_name).first()
+        existing_user = (users_by_email.get(user_email) if user_email else None) or (
+            users_by_name.get(user_name) if user_name else None
+        )
 
         if existing_user is not None:
             user = existing_user
             if (line.get("password") or "").strip():
                 user.password = line["password"].strip()
-            db.session.commit()
         else:
             response = user_schema.load(line)
             if response.errors:
@@ -414,12 +418,16 @@ def load_users_teams_csv(dict_reader):
 
             user = response.data
             db.session.add(user)
-            db.session.commit()
+            db.session.flush()
+            if user.email:
+                users_by_email[user.email] = user
+            if user.name:
+                users_by_name[user.name] = user
 
         if not team_name:
             continue
 
-        team = Teams.query.filter_by(name=team_name).first()
+        team = teams_by_name.get(team_name)
         if team is None:
             effective_team_pw = (
                 team_password or raw_phone or (line.get("password") or "").strip()
@@ -437,7 +445,8 @@ def load_users_teams_csv(dict_reader):
 
             team = response.data
             db.session.add(team)
-            db.session.commit()
+            db.session.flush()
+            teams_by_name[team.name] = team
 
         user.team_id = team.id
         # Auto-assign first member as team head/captain if no captain is set yet
@@ -446,7 +455,7 @@ def load_users_teams_csv(dict_reader):
             if team_captain and (team_password or raw_phone):
                 team.password = team_password or raw_phone
 
-        db.session.commit()
+    db.session.commit()
 
     if errors:
         return errors
@@ -496,7 +505,7 @@ def load_users_csv(dict_reader):
             errors.append((i, response.errors))
         else:
             db.session.add(response.data)
-            db.session.commit()
+    db.session.commit()
     if errors:
         return errors
     return True
@@ -511,7 +520,7 @@ def load_teams_csv(dict_reader):
             errors.append((i, response.errors))
         else:
             db.session.add(response.data)
-            db.session.commit()
+    db.session.commit()
     if errors:
         return errors
     return True
@@ -543,7 +552,7 @@ def load_challenges_csv(dict_reader):
         ChallengeClass = get_chal_class(challenge_type)
         challenge = ChallengeClass.challenge_model(**line)
         db.session.add(challenge)
-        db.session.commit()
+        db.session.flush()
 
         if flags:
             try:
@@ -563,7 +572,6 @@ def load_challenges_csv(dict_reader):
                             data=data,
                         )
                         db.session.add(f)
-                        db.session.commit()
                 else:
                     raise TypeError("Processing flags as strings instead of JSON")
 
@@ -576,7 +584,6 @@ def load_challenges_csv(dict_reader):
                         content=flag,
                     )
                     db.session.add(f)
-                    db.session.commit()
 
         if tags:
             tags = [tag.strip() for tag in tags.split(",")]
@@ -586,7 +593,6 @@ def load_challenges_csv(dict_reader):
                     value=tag,
                 )
                 db.session.add(t)
-                db.session.commit()
 
         if hints:
             try:
@@ -604,7 +610,6 @@ def load_challenges_csv(dict_reader):
                             cost=cost,
                         )
                         db.session.add(h)
-                        db.session.commit()
                 else:
                     raise TypeError("Processing hints as strings instead of JSON")
             except (json.JSONDecodeError, TypeError):
@@ -615,7 +620,7 @@ def load_challenges_csv(dict_reader):
                         content=hint,
                     )
                     db.session.add(h)
-                    db.session.commit()
+    db.session.commit()
     if errors:
         return errors
     return True

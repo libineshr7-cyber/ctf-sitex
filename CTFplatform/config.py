@@ -158,6 +158,11 @@ class ServerConfig(object):
         if DATABASE_URL and DATABASE_URL.startswith("postgres://")
         else DATABASE_URL
     )
+    SQLALCHEMY_ENGINE_OPTIONS = (
+        {}
+        if SQLALCHEMY_DATABASE_URI.startswith("sqlite")
+        else {"pool_pre_ping": True, "pool_recycle": 280}
+    )
     if CACHE_REDIS_URL:
         CACHE_TYPE: str = "redis"
     else:
