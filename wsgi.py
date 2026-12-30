@@ -1,7 +1,7 @@
 import os
 
-# Detect if we're running via `flask run` and don't monkey patch
-if not os.getenv("FLASK_RUN_FROM_CLI"):
+# Detect if we're running via `flask run` or Vercel serverless and don't monkey patch
+if not os.getenv("FLASK_RUN_FROM_CLI") and not os.getenv("VERCEL"):
     from gevent import monkey
 
     monkey.patch_all()
