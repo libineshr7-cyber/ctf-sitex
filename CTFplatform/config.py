@@ -123,8 +123,15 @@ class ServerConfig(object):
                 database=empty_str_cast(config_ini["server"]["DATABASE_NAME"]) or "ctfd",
             ))
         else:
-            # default to local SQLite DB in CTFplatform/xploitx.db
-            DATABASE_URL = f"sqlite:///{os.path.dirname(os.path.abspath(__file__))}/xploitx.db"
+            # default to /tmp SQLite on Vercel read-only filesystem, else local CTFplatform/xploitx.db
+            if os.getenv("VERCEL"):
+                DATABASE_URL = (
+                    f"sqlite:///{os.path.join(tempfile.gettempdir(), 'xploitx.db')}"
+                )
+            else:
+                DATABASE_URL = (
+                    f"sqlite:///{os.path.dirname(os.path.abspath(__file__))}/xploitx.db"
+                )
 
     REDIS_URL: str = empty_str_cast(config_ini["server"]["REDIS_URL"])
 
