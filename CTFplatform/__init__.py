@@ -288,13 +288,11 @@ def create_app(config="CTFplatform.config.Config"):
                 try:
                     from sqlalchemy import text
 
-                    row = db.session.execute(
-                        text("SELECT version_num FROM alembic_version LIMIT 1")
-                    ).fetchone()
-                    if row is not None:
-                        skip_upgrade = True
+                    db.session.execute(text("SELECT 1 FROM users LIMIT 1")).fetchone()
+                    skip_upgrade = True
                 except Exception:
                     db.session.rollback()
+                print(f"[VERCEL] skip_upgrade={skip_upgrade}")
             if not skip_upgrade:
                 # This creates tables instead of db.create_all()
                 # Allows migrations to happen properly
