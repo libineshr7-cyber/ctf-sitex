@@ -335,7 +335,8 @@ def create_app(config="CTFplatform.config.Config"):
         if not utils.get_config("ctf_theme"):
             utils.set_config("ctf_theme", DEFAULT_THEME)
 
-        update_check(force=True)
+        if not os.getenv("VERCEL"):
+            update_check(force=True)
 
         init_request_processors(app)
         init_template_filters(app)

@@ -1,3 +1,5 @@
+import os
+
 from flask import Blueprint, Response, current_app, stream_with_context
 
 from CTFplatform.models import db
@@ -11,6 +13,9 @@ events = Blueprint("events", __name__)
 @authed_only
 @ratelimit(method="GET", limit=150, interval=60)
 def subscribe():
+    if os.getenv("VERCEL"):
+        return ("", 204)
+
     @stream_with_context
     def gen():
         for event in current_app.events_manager.subscribe():

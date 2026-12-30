@@ -212,6 +212,8 @@ def init_plugins(app):
 
     if app.config.get("SAFE_MODE", False) is False:
         for plugin in get_plugin_names():
+            if os.getenv("VERCEL") and plugin == "ctfd-whale":
+                continue
             module = "." + plugin
             module = importlib.import_module(module, package="CTFplatform.plugins")
             module.load(app)
