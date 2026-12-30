@@ -3,7 +3,6 @@ import os
 import sys
 import time
 import weakref
-from distutils.version import StrictVersion
 
 import jinja2
 from flask import Flask, Request
@@ -11,6 +10,7 @@ from flask_babel import Babel
 from flask_migrate import upgrade
 from jinja2 import FileSystemLoader
 from jinja2.sandbox import SandboxedEnvironment
+from packaging.version import Version as StrictVersion
 from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.utils import safe_join
 from werkzeug.wsgi import get_host

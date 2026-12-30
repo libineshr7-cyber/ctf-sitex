@@ -1,10 +1,21 @@
 import configparser
 import json
 import os
-from distutils.util import strtobool
+import tempfile
 from typing import Union
 
 from sqlalchemy.engine.url import URL
+
+
+def strtobool(val):
+    val = str(val).lower()
+    if val in ("y", "yes", "t", "true", "on", "1"):
+        return 1
+    elif val in ("n", "no", "f", "false", "off", "0"):
+        return 0
+    else:
+        raise ValueError(f"invalid truth value {val!r}")
+
 
 _FORCED_EXTRA_CONFIG_TYPES = {}
 
@@ -140,8 +151,12 @@ class ServerConfig(object):
         CACHE_TYPE: str = "redis"
     else:
         CACHE_TYPE: str = "filesystem"
-        CACHE_DIR: str = os.path.join(
-            os.path.dirname(__file__), os.pardir, ".data", "filesystem_cache"
+        CACHE_DIR: str = (
+            os.path.join(tempfile.gettempdir(), "xploitx_cache")
+            if os.getenv("VERCEL")
+            else os.path.join(
+                os.path.dirname(__file__), os.pardir, ".data", "filesystem_cache"
+            )
         )
         # Override the threshold of cached values on the filesystem. The default is 500. Don't change unless you know what you're doing.
         CACHE_THRESHOLD: int = 0
@@ -217,15 +232,22 @@ class ServerConfig(object):
     BREVO_API_KEY: str = empty_str_cast(config_ini["email"].get("BREVO_API_KEY"))
 
     # === LOGS ===
-    LOG_FOLDER: str = empty_str_cast(config_ini["logs"]["LOG_FOLDER"]) \
-        or os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+    LOG_FOLDER: str = empty_str_cast(config_ini["logs"]["LOG_FOLDER"]) or (
+        os.path.join(tempfile.gettempdir(), "xploitx_logs")
+        if os.getenv("VERCEL")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs")
+    )
 
     # === UPLOADS ===
-    UPLOAD_PROVIDER: str = empty_str_cast(config_ini["uploads"]["UPLOAD_PROVIDER"]) \
-        or "filesystem"
+    UPLOAD_PROVIDER: str = (
+        empty_str_cast(config_ini["uploads"]["UPLOAD_PROVIDER"]) or "filesystem"
+    )
 
-    UPLOAD_FOLDER: str = empty_str_cast(config_ini["uploads"]["UPLOAD_FOLDER"]) \
-        or os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
+    UPLOAD_FOLDER: str = empty_str_cast(config_ini["uploads"]["UPLOAD_FOLDER"]) or (
+        os.path.join(tempfile.gettempdir(), "xploitx_uploads")
+        if os.getenv("VERCEL")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
+    )
 
     if UPLOAD_PROVIDER == "s3":
         AWS_ACCESS_KEY_ID: str = empty_str_cast(config_ini["uploads"]["AWS_ACCESS_KEY_ID"])

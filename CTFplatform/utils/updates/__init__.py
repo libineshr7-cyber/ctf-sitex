@@ -1,10 +1,10 @@
 import sys
 import time
-from distutils.version import StrictVersion
 from platform import python_version
 
 import requests
 from flask import current_app as app
+from packaging.version import Version as StrictVersion
 
 from CTFplatform.models import Challenges, Teams, Users, db
 from CTFplatform.utils import get_app_config, get_config, set_config
