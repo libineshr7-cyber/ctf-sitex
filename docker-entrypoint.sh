@@ -31,7 +31,7 @@ flask db upgrade
 # Start CTFplatform
 echo "Starting XPLOITX CTFplatform"
 exec gunicorn 'CTFplatform:create_app()' \
-    --bind '0.0.0.0:8000' \
+    --bind "0.0.0.0:${PORT:-8000}" \
     --workers $WORKERS \
     --worker-tmp-dir "$WORKER_TEMP_DIR" \
     --worker-class "$WORKER_CLASS" \
