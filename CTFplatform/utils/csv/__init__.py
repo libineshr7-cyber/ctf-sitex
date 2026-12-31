@@ -358,6 +358,19 @@ def dump_users_teams_csv():
 
 
 def load_users_teams_csv(dict_reader):
+    from CTFplatform.utils.crypto import (
+        reset_bulk_hash_rounds,
+        set_bulk_hash_rounds,
+    )
+
+    token = set_bulk_hash_rounds(8)
+    try:
+        return _load_users_teams_csv_inner(dict_reader)
+    finally:
+        reset_bulk_hash_rounds(token)
+
+
+def _load_users_teams_csv_inner(dict_reader):
     user_schema = UserSchema()
     team_schema = TeamSchema()
     errors = []
@@ -497,33 +510,51 @@ def load_users_csv(dict_reader):
         f in dict_reader.fieldnames for f in ("team_name", "team")
     ):
         return load_users_teams_csv(dict_reader)
-    schema = UserSchema()
-    errors = []
-    for i, line in enumerate(dict_reader):
-        response = schema.load(line)
-        if response.errors:
-            errors.append((i, response.errors))
-        else:
-            db.session.add(response.data)
-    db.session.commit()
-    if errors:
-        return errors
-    return True
+    from CTFplatform.utils.crypto import (
+        reset_bulk_hash_rounds,
+        set_bulk_hash_rounds,
+    )
+
+    token = set_bulk_hash_rounds(8)
+    try:
+        schema = UserSchema()
+        errors = []
+        for i, line in enumerate(dict_reader):
+            response = schema.load(line)
+            if response.errors:
+                errors.append((i, response.errors))
+            else:
+                db.session.add(response.data)
+        db.session.commit()
+        if errors:
+            return errors
+        return True
+    finally:
+        reset_bulk_hash_rounds(token)
 
 
 def load_teams_csv(dict_reader):
-    schema = TeamSchema()
-    errors = []
-    for i, line in enumerate(dict_reader):
-        response = schema.load(line)
-        if response.errors:
-            errors.append((i, response.errors))
-        else:
-            db.session.add(response.data)
-    db.session.commit()
-    if errors:
-        return errors
-    return True
+    from CTFplatform.utils.crypto import (
+        reset_bulk_hash_rounds,
+        set_bulk_hash_rounds,
+    )
+
+    token = set_bulk_hash_rounds(8)
+    try:
+        schema = TeamSchema()
+        errors = []
+        for i, line in enumerate(dict_reader):
+            response = schema.load(line)
+            if response.errors:
+                errors.append((i, response.errors))
+            else:
+                db.session.add(response.data)
+        db.session.commit()
+        if errors:
+            return errors
+        return True
+    finally:
+        reset_bulk_hash_rounds(token)
 
 
 def load_challenges_csv(dict_reader):
