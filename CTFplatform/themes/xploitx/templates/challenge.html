@@ -16,9 +16,7 @@
             {% if Configs.view_self_submissions %}
             <li class="nav-item">
               <button class="nav-link challenge-submissions" data-bs-target="#submissions" @click="showSubmissions()">
-                {% if solves != None %}
-                  Submissions
-                {% endif %}
+                {% trans %}Submissions{% endtrans %}
               </button>
             </li>
             {% endif %}
@@ -35,7 +33,10 @@
           {% block solves %}
             {% if solves != None %}
             <li class="nav-item">
-              <button class="nav-link challenge-solves" data-bs-target="#solves" @click="showSolves()">
+              <button class="nav-link challenge-solves" aria-live="polite"
+                  {% if (get_locale()|string|lower).startswith('en') %}
+                  x-text="(() => { const n = (typeof challenges === 'undefined' ? [] : challenges).find(c => c.id == id)?.solves ?? {{ solves|int }}; return n + (n === 1 ? ' Solve' : ' Solves'); })()"
+                  {% endif %} data-bs-target="#solves" @click="showSolves()">
                   {{ ngettext("%(num)d Solve", "%(num)d Solves", solves) }}
               </button>
             </li>

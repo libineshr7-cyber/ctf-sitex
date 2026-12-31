@@ -538,3 +538,11 @@
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
+
+/* Keep the clickable area stationary and show keyboard focus. */
+.xploitx-stone-item {animation:none;transition:none;}
+.xploitx-stone-item:hover {transform:none !important;}
+.xploitx-stone-item:focus-visible {outline:3px solid #ffcb54 !important; outline-offset:5px;}
+@media (prefers-reduced-motion:reduce){
+  .xploitx-stone-item * {animation:none !important;transition:none !important;}
+}

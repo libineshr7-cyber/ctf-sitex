@@ -270,35 +270,35 @@
       </h2>
 
       <div x-data="CaptainMenu">
-        <a class="edit-team text-white" @click="editTeam()">
+        <button type="button" aria-label="Edit Team" class="edit-team text-white bg-transparent border-0 p-0" @click="editTeam()">
           <i
               class="cursor-pointer fas fa-cogs fa-2x px-2 pt-3"
               data-bs-toggle="tooltip" data-bs-placement="top"
               title="Edit Team"
           ></i>
-        </a>
-        <a class="edit-captain text-white" @click="chooseCaptain()">
+        </button>
+        <button type="button" aria-label="Choose Captain" class="edit-captain text-white bg-transparent border-0 p-0" @click="chooseCaptain()">
           <i
               class="cursor-pointer fas fa-user-tag fa-2x px-2 pt-3"
               data-bs-toggle="tooltip" data-bs-placement="top"
               title="Choose Captain"
           ></i>
-        </a>
+        </button>
 
-        <a class="invite-members text-white" @click="inviteMembers()">
+        <button type="button" aria-label="Invite Users" class="invite-members text-white bg-transparent border-0 p-0" @click="inviteMembers()">
           <i
               class="cursor-pointer fas fa-ticket-alt fa-2x px-2 pt-3"
               data-bs-toggle="tooltip" data-bs-placement="top"
               title="Invite Users"
           ></i>
-        </a>
-        <a class="disband-team text-white" @click="disbandTeam()">
+        </button>
+        <button type="button" aria-label="Disband Team" class="disband-team text-white bg-transparent border-0 p-0" @click="disbandTeam()">
           <i
               class="cursor-pointer fas fa-trash-alt fa-2x px-2 pt-3"
               data-bs-toggle="tooltip" data-bs-placement="top"
               title="Disband Team"
           ></i>
-        </a>
+        </button>
       </div>
 
       <div class="pt-3">{% if team.website and (team.website.startswith('http://') or team.website.startswith('https://')) %}

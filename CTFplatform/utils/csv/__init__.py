@@ -468,11 +468,12 @@ def _load_users_teams_csv_inner(dict_reader):
             if team_captain and (team_password or raw_phone):
                 team.password = team_password or raw_phone
 
-    db.session.commit()
-
+    # Treat a combined roster as one unit, including changes to existing users.
     if errors:
+        db.session.rollback()
         return errors
 
+    db.session.commit()
     return True
 
 

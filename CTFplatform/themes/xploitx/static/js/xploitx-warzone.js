@@ -380,12 +380,120 @@
 
     const activeMissiles = [];
     const activeHelicopters = [];
+    const activeJets = [];
+    const launchedJetMissiles = [];
     const smokeParticles = [];
     const blasts = [];
     const tracers3D = [];
 
     const MISSILE_COUNT = 3;
     const HELI_COUNT = 2;
+    const JET_COUNT = 2;
+
+    // --- SCULPTED 3D SUPERSONIC FIGHTER JET BUILDER ---
+    const jetFusePoints = [
+      new THREE.Vector2(0.0, 2.05),   // Sharp nose cone
+      new THREE.Vector2(0.11, 1.65),  // Radome
+      new THREE.Vector2(0.24, 1.05),  // Forward fuselage
+      new THREE.Vector2(0.30, 0.25),  // Mid fuselage
+      new THREE.Vector2(0.28, -0.85), // Aft fuselage
+      new THREE.Vector2(0.21, -1.65), // Twin engine bay
+      new THREE.Vector2(0.16, -1.95)  // Exhaust plane
+    ];
+    const jetFuseGeo = new THREE.LatheGeometry(jetFusePoints, 14);
+    jetFuseGeo.rotateZ(-Math.PI / 2);
+    jetFuseGeo.scale(1, 0.62, 1.12);
+
+    const jetCanopyGeo = new THREE.SphereGeometry(0.24, 14, 10);
+    jetCanopyGeo.scale(2.4, 0.62, 0.68);
+
+    // Swept delta wing shape (XZ plane extruded in Y)
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0.55, 0.18);
+    wingShape.lineTo(-0.95, 1.85);
+    wingShape.lineTo(-1.32, 1.85);
+    wingShape.lineTo(-1.02, 0.22);
+    wingShape.closePath();
+    const jetWingGeo = new THREE.ExtrudeGeometry(wingShape, {
+      depth: 0.04,
+      bevelEnabled: false
+    });
+    jetWingGeo.rotateX(Math.PI / 2);
+
+    // Tailplane (horizontal stabilizer)
+    const stabShape = new THREE.Shape();
+    stabShape.moveTo(-1.15, 0.16);
+    stabShape.lineTo(-1.82, 0.88);
+    stabShape.lineTo(-2.05, 0.88);
+    stabShape.lineTo(-1.75, 0.18);
+    stabShape.closePath();
+    const jetStabGeo = new THREE.ExtrudeGeometry(stabShape, {
+      depth: 0.03,
+      bevelEnabled: false
+    });
+    jetStabGeo.rotateX(Math.PI / 2);
+
+    const jetNozzleGeo = new THREE.CylinderGeometry(0.095, 0.115, 0.32, 10);
+    jetNozzleGeo.rotateZ(Math.PI / 2);
+
+    function createFighterJetMesh() {
+      const group = new THREE.Group();
+
+      const fuse = new THREE.Mesh(jetFuseGeo, hullMat);
+      group.add(fuse);
+
+      const canopy = new THREE.Mesh(jetCanopyGeo, canopyMat);
+      canopy.position.set(0.72, 0.18, 0);
+      canopy.rotation.z = -0.06;
+      group.add(canopy);
+
+      const afterburners = [];
+      const wingMissiles = [];
+
+      for (let side = -1; side <= 1; side += 2) {
+        const wing = new THREE.Mesh(jetWingGeo, hullMat);
+        wing.scale.z = side;
+        wing.position.set(0.05, -0.02, 0);
+        group.add(wing);
+
+        const stab = new THREE.Mesh(jetStabGeo, darkMat);
+        stab.scale.z = side;
+        stab.position.set(0, -0.01, 0);
+        group.add(stab);
+
+        // Twin canted vertical tail fins
+        const fin = new THREE.Mesh(sweptFinGeo, darkMat);
+        fin.scale.set(0.85, 0.72, 0.8);
+        fin.position.set(-1.52, 0.08, side * 0.2);
+        fin.rotation.x = side * 0.28;
+        group.add(fin);
+
+        // Twin jet nozzles + glowing afterburners
+        const nozzle = new THREE.Mesh(jetNozzleGeo, darkMat);
+        nozzle.position.set(-1.92, -0.02, side * 0.13);
+        group.add(nozzle);
+
+        const abMat = exhaustCoreMat.clone();
+        const ab = new THREE.Mesh(mExhaustGeo, abMat);
+        ab.position.set(-2.14, -0.02, side * 0.13);
+        ab.scale.set(2.4, 0.72, 0.72);
+        group.add(ab);
+        afterburners.push(ab);
+
+        // Under-wing mounted missile (detaches visually when fired)
+        const wMissile = createMissileMesh();
+        wMissile.scale.setScalar(0.55);
+        wMissile.position.set(-0.22, -0.14, side * 0.92);
+        group.add(wMissile);
+        wingMissiles.push(wMissile);
+      }
+
+      group.userData = {
+        afterburners: afterburners,
+        wingMissiles: wingMissiles
+      };
+      return group;
+    }
 
     function spawnSmokePuff(x, y, z, scale, isDarkBlastSmoke, vxOverride, vyOverride) {
       if (smokeParticles.length > 240) return;
@@ -591,6 +699,56 @@
       h.userData.burstLeft = 0;
     }
 
+    function resetFighterJet(j, initial) {
+      const fromLeft = Math.random() > 0.5;
+      const depthZ = -(Math.random() * 18 + 32); // -32 to -50
+      const spreadX = 48 + Math.abs(depthZ) * 0.6;
+      const startX = fromLeft
+        ? -spreadX - (initial ? Math.random() * 24 : 8)
+        : spreadX + (initial ? Math.random() * 24 : 8);
+      const baseY = 5.5 + Math.random() * 7.5;
+      const dir = fromLeft ? 1 : -1;
+      const speed = 0.24 + Math.random() * 0.08;
+
+      j.position.set(startX, baseY, depthZ);
+      j.rotation.set(dir * -0.14, fromLeft ? 0 : Math.PI, dir * -0.04);
+      j.scale.setScalar(0.95 + Math.random() * 0.22);
+
+      j.userData.dir = dir;
+      j.userData.vx = dir * speed;
+      j.userData.baseY = baseY;
+      j.userData.bankSeed = Math.random() * Math.PI * 2;
+      j.userData.limitX = spreadX + 14;
+      j.userData.missileCooldown = Math.floor(45 + Math.random() * 80);
+      j.userData.missilesLeft = 2;
+
+      for (let k = 0; k < j.userData.wingMissiles.length; k++) {
+        j.userData.wingMissiles[k].visible = true;
+      }
+    }
+
+    function launchJetMissile(j, sideIdx) {
+      if (launchedJetMissiles.length >= 6) return;
+      const ud = j.userData;
+      const m = createMissileMesh();
+      const side = sideIdx === 0 ? -1 : 1;
+      m.position.set(
+        j.position.x + ud.dir * 0.2,
+        j.position.y - 0.22,
+        j.position.z + side * 0.85 * j.scale.z
+      );
+      m.scale.setScalar(0.68 * j.scale.x);
+      m.userData.vx = ud.vx * 1.35 + ud.dir * 0.06;
+      m.userData.vy = -(0.09 + Math.random() * 0.05);
+      m.userData.vz = (Math.random() - 0.5) * 0.015;
+      m.userData.gravity = -0.0007;
+      m.userData.limitX = ud.limitX + 10;
+      m.userData.groundY = -(8.5 + Math.random() * 3.5);
+      m.rotation.set(0, 0, Math.atan2(m.userData.vy, m.userData.vx));
+      scene.add(m);
+      launchedJetMissiles.push(m);
+    }
+
     for (let i = 0; i < MISSILE_COUNT; i++) {
       const m = createMissileMesh();
       resetMissile(m, true);
@@ -603,6 +761,13 @@
       resetHelicopter(h, true);
       scene.add(h);
       activeHelicopters.push(h);
+    }
+
+    for (let i = 0; i < JET_COUNT; i++) {
+      const j = createFighterJetMesh();
+      resetFighterJet(j, true);
+      scene.add(j);
+      activeJets.push(j);
     }
 
     window.addEventListener("resize", function () {
@@ -698,6 +863,82 @@
 
         if (Math.abs(h.position.x) > ud.limitX) {
           resetHelicopter(h, false);
+        }
+      }
+
+      // 2b. Update Sculpted 3D Fighter Jets & Wing Missiles
+      for (let i = 0; i < activeJets.length; i++) {
+        const j = activeJets[i];
+        const ud = j.userData;
+        ud.bankSeed += 0.028;
+        j.position.x += ud.vx;
+        j.position.y = ud.baseY + Math.sin(ud.bankSeed) * 0.65;
+        j.rotation.x = ud.dir * (-0.14 + Math.cos(ud.bankSeed) * 0.12);
+
+        for (let k = 0; k < ud.afterburners.length; k++) {
+          const ab = ud.afterburners[k];
+          const pulse = 0.85 + Math.sin(tick * 0.6 + i + k) * 0.3;
+          ab.scale.set(2.4 * pulse, 0.72, 0.72);
+        }
+
+        if (tick % 3 === 0) {
+          spawnSmokePuff(
+            j.position.x - ud.dir * 2.25 * j.scale.x,
+            j.position.y,
+            j.position.z,
+            0.55 * j.scale.x,
+            false
+          );
+        }
+
+        ud.missileCooldown--;
+        if (ud.missileCooldown <= 0 && ud.missilesLeft > 0 && Math.abs(j.position.x) < 26) {
+          const idx = 2 - ud.missilesLeft;
+          ud.wingMissiles[idx].visible = false;
+          launchJetMissile(j, idx);
+          ud.missilesLeft--;
+          ud.missileCooldown = Math.floor(35 + Math.random() * 45);
+        }
+
+        if (Math.abs(j.position.x) > ud.limitX) {
+          resetFighterJet(j, false);
+        }
+      }
+
+      // 2c. Update Fighter-Launched Missiles
+      for (let i = launchedJetMissiles.length - 1; i >= 0; i--) {
+        const m = launchedJetMissiles[i];
+        m.userData.vy += m.userData.gravity;
+        m.position.x += m.userData.vx;
+        m.position.y += m.userData.vy;
+        m.position.z += m.userData.vz;
+
+        const angle = Math.atan2(m.userData.vy, m.userData.vx);
+        m.rotation.set(0, 0, angle);
+
+        if (tick % 2 === 0) {
+          const tailOffset = 0.85 * m.scale.x;
+          spawnSmokePuff(
+            m.position.x - Math.cos(angle) * tailOffset,
+            m.position.y - Math.sin(angle) * tailOffset,
+            m.position.z,
+            m.scale.x * 0.9,
+            false
+          );
+        }
+
+        if (m.position.y <= m.userData.groundY) {
+          spawnGroundBlast(
+            m.position.x,
+            m.userData.groundY,
+            m.position.z,
+            m.scale.x * 1.65
+          );
+          scene.remove(m);
+          launchedJetMissiles.splice(i, 1);
+        } else if (Math.abs(m.position.x) > m.userData.limitX) {
+          scene.remove(m);
+          launchedJetMissiles.splice(i, 1);
         }
       }
 

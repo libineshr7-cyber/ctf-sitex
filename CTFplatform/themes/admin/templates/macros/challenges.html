@@ -12,7 +12,7 @@
 		{%- set badge_state = 'badge-success' -%}
 	{%- endif -%}
 	{%- if display_state == 'scheduled' -%}
-		{%- set schedule_note = 'Becomes visible to users at {time}.' -%}
+		{%- set schedule_note = 'Becomes visible to users at ' ~ challenge.scheduled_at.strftime('%Y-%m-%d %H:%M:%S UTC') ~ '.' -%}
 		{%- set schedule_time = challenge.scheduled_at | isoformat -%}
 	{%- elif display_state == 'hidden' and challenge.scheduled_at -%}
 		{%- set schedule_note = 'This challenge is hidden. Scheduling will not make it visible.' -%}

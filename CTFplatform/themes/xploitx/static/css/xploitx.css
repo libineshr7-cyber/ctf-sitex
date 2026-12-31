@@ -913,3 +913,22 @@ main, main[role="main"] {
     }
 }
 
+
+/* Keep all account controls reachable when the full header will not fit. */
+.xploitx-main-navbar .navbar-brand {max-width:calc(100% - 68px); margin-right:4px !important;}
+.xploitx-main-navbar .xploitx-nav-title {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.xploitx-main-navbar .navbar-brand img {flex-shrink:0;}
+@media (max-width:1599.98px) {
+  .xploitx-main-navbar .navbar-collapse {max-height:72vh;overflow-y:auto;}
+  .xploitx-main-navbar .navbar-nav .nav-link > span:last-child {display:inline !important;}
+  .xploitx-main-navbar .navbar-nav .nav-link > span:first-child:not(:last-child) {display:none !important;}
+  .xploitx-main-navbar a[aria-label] span.d-lg-none {display:inline !important;}
+  .xploitx-main-navbar .navbar-nav .dropdown-menu {max-height:38vh;overflow-y:auto;}
+}
+@media (min-width:1600px) {
+  .xploitx-main-navbar, .xploitx-main-navbar .container-fluid {flex-wrap:nowrap;}
+  .xploitx-main-navbar .navbar-toggler {display:none;}
+  .xploitx-main-navbar .navbar-collapse {display:flex !important;flex-basis:auto;}
+  .xploitx-main-navbar .navbar-nav {flex-direction:row;}
+  .xploitx-main-navbar .navbar-nav .dropdown-menu {position:absolute;max-height:75vh;overflow-y:auto;}
+}
